@@ -8,6 +8,10 @@ defmodule PhoenixKitTemplatesEditor.Test.EditorHost do
 
   alias PhoenixKit.Templates
 
+  # What core's live session does for the real page: the CSP nonces of the
+  # session, restored in the connected process.
+  on_mount(PhoenixKitTemplatesEditor.Web.CSP)
+
   @impl true
   def mount(_params, %{"opts" => opts, "test_pid" => test_pid} = session, socket) do
     if locale = session["locale"],

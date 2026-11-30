@@ -111,7 +111,9 @@ defmodule PhoenixKitTemplatesEditor.MixProject do
       # 0.12. 0.13 is admitted for a host that overrides core's ceiling. Core 3.5 and
       # later loads Leaf's browser half itself, through its lazy `Leaf` hook in
       # `window.PhoenixKitHooks`; only a host without it imports `leaf.js`
-      # (README, «The letter's body: Leaf»).
+      # (README, «The letter's body: Leaf»). `style_nonce` (0.13.5) is passed
+      # without requiring it: an older Leaf ignores the assign, and a floor of
+      # 0.13.5 would not resolve with core 3.5 and 3.6.
       {:leaf, "~> 0.11.0 or ~> 0.12.0 or ~> 0.13.0"},
 
       # LiveView is needed for the settings section.

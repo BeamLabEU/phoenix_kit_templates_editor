@@ -76,6 +76,11 @@ LiveSocket's `hooks`, as in Leaf's own README. The JS and the Hex package must
 be the same version, or the body stays on its loading text. Leaf's own buttons
 are in English.
 
+Under a nonce-based Content-Security-Policy the editor is given the page's
+nonces (core 3.10 and later, `config :phoenix_kit, :csp_nonce_assign_key`).
+A `style-src` that allows nonced styles only needs `leaf` 0.13.5 or later;
+an older Leaf has one nonce, the script one, for both of its inline tags.
+
 **What the first save changes in how a letter is built.** Core makes an
 email's HTML from the first of these that exists: the `html` file, the
 Markdown file, the text file (each line of it a line of the letter). A letter

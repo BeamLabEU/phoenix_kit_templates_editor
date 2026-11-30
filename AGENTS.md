@@ -76,6 +76,36 @@ Repo-local aliases:
 - **`Scope.can?(scope, "templates_editor.write")` is false while the module is not in `PhoenixKit.ModuleRegistry`** — the sub-permission and the module switch resolve through it — so a write check fails as "forbidden" with every key held. `test_helper.exs` starts the registry; a host needs the module discovered (it is, by `use PhoenixKit.Module` and `:phoenix_kit` in `applications`).
 - **A settings read in a unit test answers the default, not the database** (no sandbox checkout in that process). A test about the switch or access with the module on belongs under `:integration`.
 
+## Content-Security-Policy
+
+A host may allow inline code by nonce only (`script-src 'self' 'nonce-…'`, and
+the same for `style-src`). Under such a policy:
+
+- **The module writes no inline `<script>`, `<style>` or event handler.** Its
+  JavaScript is the `js_sources/0` bundle.
+- **Leaf renders an inline `<script>` and `<style>` of its own**, so every Leaf
+  render passes `script_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:script) || ""}`
+  and `style_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:style)}`.
+- **`Web.CSP` is the only caller of core's `PhoenixKitWeb.CSP`** (core 3.10),
+  feature-detected: on an older core `nonce/1` is `nil` and the markup is as
+  without a policy. Never raise the core pin for it.
+- **Leaf's `style_nonce` is 0.13.5 and is not required** (that floor would not
+  resolve with core 3.5 and 3.6): an older Leaf ignores the assign and puts
+  `script_nonce` on both tags.
+- **The nonces reach the editor through the connected process**: core's admin
+  live session (and `use PhoenixKitWeb, :live_view`) restores them. A letter is
+  never opened in the first (dead) render, so its Leaf always arrives as a patch
+  — the `<style>` is checked against the policy, the patched `<script>` is not
+  run by the browser. No view here is embedded with `live_render/3`.
+- **The e-mail preview is not covered**: a `srcdoc` frame inherits the page's
+  policy, so a nonce `style-src` can strip the e-mail's own inline styles in the
+  preview. An e-mail body never carries a nonce.
+
+Guarded by `test/csp_inline_tags_test.exs` (sources: inline tags, handlers, the
+bundle, both attributes on every Leaf render) and
+`test/phoenix_kit_templates_editor/web/editor_csp_test.exs` (a rendered letter
+editor with and without nonces).
+
 ## Architecture
 
 ```
@@ -102,6 +132,7 @@ lib/
     ├── variables.ex                         # a part's variables by template kind; the save check
     ├── watcher.ex                           # child: re-reads the files every 2 s where edited/watched
     └── web/
+        ├── csp.ex                           # Web.CSP — the page's CSP nonces, feature-detected from core
         ├── editor/                          # layouts, module emails, variables and preview components; save, conflict and layout actions
         ├── letter.ex                        # Web.Letter — a letter's body: one Leaf per document, what its messages may do, the field
         ├── editor.ex                        # Web.Editor — the editor LiveComponent (from phoenix_kit_templates 0.2.4)
