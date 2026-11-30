@@ -86,25 +86,35 @@ the same for `style-src`). Under such a policy:
 - **Leaf renders an inline `<script>` and `<style>` of its own**, so every Leaf
   render passes `script_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:script) || ""}`
   and `style_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:style)}`.
+- **Render Leaf as `<.live_component module={Leaf}>`** — the form to copy.
+  `style_nonce` is Leaf 0.13.5 and is not required (that floor would not
+  resolve with core 3.5 and 3.6): through the live component an older Leaf
+  ignores the assign, without a warning, and puts `script_nonce` on both tags.
+  `<Leaf.leaf_editor style_nonce={…}>` declares its attributes and warns on
+  Leaf before 0.13.5, which fails `--warnings-as-errors`.
+- **The e-mail preview's `srcdoc` goes through `Web.CSP.stamp_styles/1`**: the
+  frame inherits the page's policy. It calls core's
+  `PhoenixKitWeb.CSP.stamp_styles/2`, which no release up to 3.10.0 has; until
+  then the preview's HTML is unchanged and a nonce `style-src` refuses the
+  e-mail's `<style>`. Core stamps `<style>` tags only, not `style` attributes,
+  and the nonce is never in an e-mail body, a file or an assign.
 - **`Web.CSP` is the only caller of core's `PhoenixKitWeb.CSP`** (core 3.10),
   feature-detected: on an older core `nonce/1` is `nil` and the markup is as
   without a policy. Never raise the core pin for it.
-- **Leaf's `style_nonce` is 0.13.5 and is not required** (that floor would not
-  resolve with core 3.5 and 3.6): an older Leaf ignores the assign and puts
-  `script_nonce` on both tags.
 - **The nonces reach the editor through the connected process**: core's admin
   live session (and `use PhoenixKitWeb, :live_view`) restores them. A letter is
-  never opened in the first (dead) render, so its Leaf always arrives as a patch
-  — the `<style>` is checked against the policy, the patched `<script>` is not
-  run by the browser. No view here is embedded with `live_render/3`.
-- **The e-mail preview is not covered**: a `srcdoc` frame inherits the page's
-  policy, so a nonce `style-src` can strip the e-mail's own inline styles in the
-  preview. An e-mail body never carries a nonce.
+  never opened in the first (dead) render, so its Leaf always arrives as a
+  patch. No view here is embedded with `live_render/3`.
+- **A host that embeds `Web.Editor` or `Web.Section`** in a LiveView outside
+  core's live sessions needs `session: {PhoenixKitWeb.CSP, :live_session, []}`
+  and `on_mount PhoenixKitWeb.CSP` (core 3.10 and later), or the nonces are
+  `nil` once connected.
 
 Guarded by `test/csp_inline_tags_test.exs` (sources: inline tags, handlers, the
-bundle, both attributes on every Leaf render) and
+bundle, both attributes on every Leaf render, every `srcdoc` stamped) and
 `test/phoenix_kit_templates_editor/web/editor_csp_test.exs` (a rendered letter
-editor with and without nonces).
+editor with and without nonces, the page's `on_mount`, the preview's `srcdoc`;
+what the installed core or Leaf lacks is reported as skipped).
 
 ## Architecture
 
@@ -132,7 +142,7 @@ lib/
     ├── variables.ex                         # a part's variables by template kind; the save check
     ├── watcher.ex                           # child: re-reads the files every 2 s where edited/watched
     └── web/
-        ├── csp.ex                           # Web.CSP — the page's CSP nonces, feature-detected from core
+        ├── csp.ex                           # Web.CSP — the page's CSP nonces and the preview's stamp, feature-detected from core
         ├── editor/                          # layouts, module emails, variables and preview components; save, conflict and layout actions
         ├── letter.ex                        # Web.Letter — a letter's body: one Leaf per document, what its messages may do, the field
         ├── editor.ex                        # Web.Editor — the editor LiveComponent (from phoenix_kit_templates 0.2.4)

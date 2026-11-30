@@ -9,38 +9,59 @@ defmodule PhoenixKitTemplatesEditor.Web.CSP do
 
   1. **An inline `<style>` or `<script>` carries the page's nonce.** The
      module writes none of its own; the Leaf editor of a letter's body
-     (`Web.Letter`) renders one of each and takes the nonces as attributes:
+     (`Web.Letter`) renders one of each and takes the nonces as attributes of
+     the live component:
 
-         script_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:script) || ""}
-         style_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:style)}
+         <.live_component
+           module={Leaf}
+           script_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:script) || ""}
+           style_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:style)}
+         />
 
-     (`script_nonce` is a string to Leaf, `""` for none; `style_nonce` is
-     `nil` for none. Leaf before 0.13.5 has no `style_nonce`: it ignores it
-     and puts `script_nonce` on the `<style>` too.)
+     `script_nonce` is a string to Leaf, `""` for none; `style_nonce` is `nil`
+     for none. Leaf before 0.13.5 has no `style_nonce`: through
+     `<.live_component module={Leaf}>` it ignores it, without a warning, and
+     puts `script_nonce` on the `<style>` too. **Only through that form**:
+     the function component `<Leaf.leaf_editor style_nonce={…}>` declares its
+     attributes and warns on Leaf before 0.13.5, which fails
+     `--warnings-as-errors`.
 
-  2. **No inline event handlers** (`onclick="…"`, `onerror="…"`): no nonce can
+  2. **A `<style>` of a previewed e-mail carries it too, in the preview's
+     `srcdoc` attribute only** (`stamp_styles/1`): a `srcdoc` document
+     inherits the page's policy. Never into HTML that is sent, stored or
+     assigned.
+
+  3. **No inline event handlers** (`onclick="…"`, `onerror="…"`): no nonce can
      cover an attribute. Use a `phx-` binding or `Phoenix.LiveView.JS`, or a
      hook in the module's own bundle.
 
-  3. **A LiveView another page embeds with `live_render/3` restores the
-     nonces itself** with `on_mount PhoenixKitTemplatesEditor.Web.CSP`. The
-     module has no such view: its page is routed by core, and gets core's own
-     `on_mount` from the live session.
+  ## The live session
+
+  The nonces are in the process that renders. The module's page is routed by
+  core into its admin live session, which restores them after the socket
+  connects. A host that embeds `Web.Editor` (or `Web.Section`) in a LiveView
+  outside core's live sessions restores them itself, with core's two halves
+  (core 3.10 and later), or they are `nil` once connected:
+
+      live_session :mine,
+        session: {PhoenixKitWeb.CSP, :live_session, []},
+        on_mount: [PhoenixKitWeb.CSP]
 
   ## Why a wrapper and not a direct call
 
-  `PhoenixKitWeb.CSP` (core 3.10) is newer than this module's core floor. A
-  direct `PhoenixKitWeb.CSP.nonce(:style)` would not compile against the
-  floor, and raising the floor for it would lock out every host on an older
-  core. So the call is **feature-detected**: on a core without the module
-  `nonce/1` answers `nil` and the `on_mount` does nothing. It goes through
-  `apply/3`, which both the compiler (`--warnings-as-errors`) and dialyzer
-  accept on either core. Once the floor in `mix.exs` reaches a core that has
-  `PhoenixKitWeb.CSP`, this file can be deleted and its callers can name core
+  `PhoenixKitWeb.CSP` (core 3.10) is newer than this module's core floor, and
+  its `stamp_styles/2` newer still. A direct call would not compile against
+  the floor, and raising the floor for it would lock out every host on an
+  older core. So each call is **feature-detected**: without the function
+  `nonce/1` answers `nil` and `stamp_styles/1` the HTML as it is. It goes
+  through `apply/3`, which both the compiler (`--warnings-as-errors`) and
+  dialyzer accept on either core. Once the floor in `mix.exs` reaches a core
+  that has both, this file can be deleted and its callers can name core
   directly.
 
   `test/csp_inline_tags_test.exs` fails on an inline tag without the nonce,
-  on a Leaf render without both attributes, and on any inline handler.
+  on a Leaf render without both attributes, on a `srcdoc` that is not
+  stamped, and on any inline handler.
   """
 
   @core PhoenixKitWeb.CSP
@@ -59,11 +80,15 @@ defmodule PhoenixKitTemplatesEditor.Web.CSP do
     end
   end
 
-  @doc false
-  # `on_mount PhoenixKitTemplatesEditor.Web.CSP` in a view embedded with
-  # `live_render/3`: restores the nonces the embedding page put in the session.
-  def on_mount(_arg, params, session, socket) do
-    core(:on_mount, [:default, params, session, socket], {:cont, socket})
+  @doc """
+  `html` with the page's style nonce on its `<style>` tags, for the `srcdoc`
+  of a preview frame, as core's `PhoenixKitWeb.CSP.stamp_styles/2` does it;
+  `html` as it is without a nonce, or where the installed core has no such
+  function. Core decides which messages it leaves alone.
+  """
+  @spec stamp_styles(String.t()) :: String.t()
+  def stamp_styles(html) when is_binary(html) do
+    core(:stamp_styles, [html, nonce(:style)], html)
   end
 
   # The one call into core. `apply/3`, because the core floor has no such

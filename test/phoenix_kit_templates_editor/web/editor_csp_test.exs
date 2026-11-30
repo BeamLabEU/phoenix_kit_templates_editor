@@ -9,9 +9,27 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorCSPTest do
 
   import Phoenix.ConnTest, only: [build_conn: 0]
 
-  # `PhoenixKitWeb.CSP` is newer than the module's core floor.
-  @core_csp? Code.ensure_loaded?(PhoenixKitWeb.CSP)
+  alias PhoenixKitTemplatesEditor.Web.Editor.PreviewPane
+  alias PhoenixKitTemplatesEditor.Web.SettingsLive
+
+  # `PhoenixKitWeb.CSP` is newer than the module's core floor, its
+  # `stamp_styles/2` newer still, and Leaf's `style_nonce` newer than the
+  # module's Leaf floor: each is skipped, visibly, where it is missing.
   @compile {:no_warn_undefined, PhoenixKitWeb.CSP}
+  @core_csp? Code.ensure_loaded?(PhoenixKitWeb.CSP)
+  @core_stamps? @core_csp? and function_exported?(PhoenixKitWeb.CSP, :stamp_styles, 2)
+  @leaf_style_nonce? :style_nonce in Enum.map(
+                       Leaf.__components__().leaf_editor.attrs,
+                       & &1.name
+                     )
+  # What the rendered nonce test needs and does not find.
+  @missing Enum.filter(
+             [
+               !@core_csp? && "the installed core has no PhoenixKitWeb.CSP",
+               !@leaf_style_nonce? && "the installed Leaf has no style_nonce"
+             ],
+             & &1
+           )
 
   setup %{tmp_dir: root} do
     previous = Application.fetch_env(:phoenix_kit, :csp_nonce_assign_key)
@@ -52,8 +70,8 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorCSPTest do
   end
 
   describe "with the host's nonces" do
-    if not @core_csp? do
-      @describetag skip: "the installed core has no PhoenixKitWeb.CSP"
+    if @missing != [] do
+      @describetag skip: Enum.join(@missing, "; ")
     end
 
     @nonces %{"style" => ["style-n0nce"], "script" => ["script-n0nce"]}
@@ -73,6 +91,55 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorCSPTest do
 
       refute leaf_id(view) == first
       assert leaf_nonces(render(view)) == @nonces
+    end
+  end
+
+  # The page itself, not the test's host: its live session hands the nonces
+  # over, and this is what restores them in the connected process.
+  if not @core_csp?, do: @tag(skip: "the installed core has no PhoenixKitWeb.CSP")
+
+  test "the page restores the nonces with core's on_mount" do
+    ids = Enum.map(SettingsLive.__live__().lifecycle.mount, & &1.id)
+    assert {PhoenixKitWeb.CSP, :default} in ids
+  end
+
+  describe "the e-mail preview's srcdoc" do
+    @email "<style>p{color:red}</style><p>x</p>"
+
+    defp srcdoc do
+      (&PreviewPane.preview_pane/1)
+      |> render_component(
+        id: "editor",
+        result: {:ok, "Subject", @email, :none},
+        csp: PreviewPane.preview_csp([]),
+        myself: nil
+      )
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query("iframe")
+      |> LazyHTML.attribute("srcdoc")
+      |> hd()
+    end
+
+    defp page_nonces do
+      if @core_csp?, do: PhoenixKitWeb.CSP.put_nonces(conn_with_nonces())
+    end
+
+    if not @core_stamps?, do: @tag(skip: "the installed core has no CSP.stamp_styles/2")
+
+    test "carries the style nonce on the e-mail's <style> where core can stamp it" do
+      page_nonces()
+      assert srcdoc() =~ ~s(<style nonce="style-n0nce">p{color:red}</style>)
+    end
+
+    if @core_stamps?, do: @tag(skip: "the installed core stamps")
+
+    test "is the e-mail as it is where core cannot stamp it" do
+      page_nonces()
+      assert srcdoc() =~ @email
+    end
+
+    test "is the e-mail as it is without a nonce" do
+      assert srcdoc() =~ @email
     end
   end
 

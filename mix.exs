@@ -107,13 +107,15 @@ defmodule PhoenixKitTemplatesEditor.MixProject do
 
       # The editor of a letter's body (Web.Letter). 0.11 is the first with
       # `notify:` (an editor inside a LiveComponent sends its messages to that
-      # component); core admits 0.4 through 0.12, so the two meet at 0.11 and
-      # 0.12. 0.13 is admitted for a host that overrides core's ceiling. Core 3.5 and
-      # later loads Leaf's browser half itself, through its lazy `Leaf` hook in
-      # `window.PhoenixKitHooks`; only a host without it imports `leaf.js`
-      # (README, «The letter's body: Leaf»). `style_nonce` (0.13.5) is passed
-      # without requiring it: an older Leaf ignores the assign, and a floor of
-      # 0.13.5 would not resolve with core 3.5 and 3.6.
+      # component). Core's ceiling decides what resolves: 3.5 admits Leaf up to
+      # 0.11, 3.6 up to 0.12, 3.7 and later 0.13 (3.10 from 0.13.5). Core 3.5
+      # and later loads Leaf's browser half itself, through its lazy `Leaf`
+      # hook in `window.PhoenixKitHooks`; only a host without it imports
+      # `leaf.js` (README, «The letter's body: Leaf»). `style_nonce` (0.13.5)
+      # is passed without requiring it, a floor of 0.13.5 not resolving with
+      # core 3.5 and 3.6: through `<.live_component module={Leaf}>` an older
+      # Leaf ignores the assign without a warning (`<Leaf.leaf_editor>` would
+      # warn).
       {:leaf, "~> 0.11.0 or ~> 0.12.0 or ~> 0.13.0"},
 
       # LiveView is needed for the settings section.
