@@ -61,13 +61,15 @@ defmodule PhoenixKitTemplatesEditor.EditorCase do
 
   @doc """
   Mounts the editor on `root` with `opts` over the defaults. `opts` may hold
-  `:locale`, the page's language, which is not an editor attribute.
+  `:locale`, the page's language, and `:session`, more of the host's
+  session (core's CSP nonces), neither of which is an editor attribute.
 
   A session cannot carry a function, so an option holding one is handed to
   the host right after the mount, as a host re-render.
   """
   def mount_editor(root, opts \\ %{}) do
     {locale, opts} = Map.pop(opts, :locale)
+    {extra_session, opts} = Map.pop(opts, :session, %{})
     {functions, opts} = Map.split_with(opts, fn {_key, value} -> function?(value) end)
 
     opts =
@@ -83,7 +85,8 @@ defmodule PhoenixKitTemplatesEditor.EditorCase do
         opts
       )
 
-    session = %{"opts" => opts, "test_pid" => self(), "locale" => locale}
+    session =
+      Map.merge(extra_session, %{"opts" => opts, "test_pid" => self(), "locale" => locale})
 
     {:ok, view, _html} =
       live_isolated(build_conn(), PhoenixKitTemplatesEditor.Test.EditorHost, session: session)

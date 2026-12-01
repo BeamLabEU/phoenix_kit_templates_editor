@@ -45,13 +45,15 @@ defmodule PhoenixKitTemplatesEditor.Web.Editor.PreviewPane do
            admin page's address, or loads anything from outside but images
            from the origins the host names (`csp` on the frame, which only
            Chromium honours, and the same policy as a meta tag at the top of
-           the document, which every browser does). --%>
+           the document, which every browser does). The frame inherits the
+           admin page's policy too: under a nonce one, the e-mail's <style>
+           tags get the nonce here, in this attribute only. --%>
       <iframe
         :if={@show_html? && @html}
         sandbox=""
         referrerpolicy="no-referrer"
         csp={@csp}
-        srcdoc={with_policy(@html, @csp)}
+        srcdoc={PhoenixKitTemplatesEditor.Web.CSP.stamp_styles(with_policy(@html, @csp))}
         title={gettext("Preview")}
         class="h-[32rem] w-full rounded-box border border-base-300 bg-white"
       ></iframe>

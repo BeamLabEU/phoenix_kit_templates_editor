@@ -204,6 +204,8 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
         placeholder={gettext("Write the letter here")}
         height="420px"
         debounce={400}
+        script_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:script) || ""}
+        style_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:style)}
       />
     </div>
     """
