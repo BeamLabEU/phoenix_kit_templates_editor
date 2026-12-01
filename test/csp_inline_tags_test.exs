@@ -27,6 +27,11 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
 
   @tag_opening ~r/<(script|style)\b[^>]*>/s
 
+  # A direct call to core's helper anywhere but csp.ex: `PhoenixKitWeb.CSP.foo(…)`, or the
+  # on_mount hook naming it, with or without parentheses (`on_mount PhoenixKitWeb.CSP`).
+  @core_call ~r/PhoenixKitWeb\.CSP\.[a-z_]+\(/
+  @core_on_mount ~r/\bon_mount\s*\(?\s*PhoenixKitWeb\.CSP\b/
+
   # Exempt: a colocated hook (`<script :type={Phoenix.LiveView.ColocatedHook}>`) is taken out
   # of the template by the compiler and is never rendered as an inline tag.
   test "no inline <script> or <style> in lib/ is written without a nonce" do
@@ -171,11 +176,20 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
           path != "lib/phoenix_kit_templates_editor/web/csp.ex",
           {line, number} <- path |> File.read!() |> code_lines(),
           not (line =~ ~r/^\s*#/),
-          line =~ ~r/PhoenixKitWeb\.CSP\.[a-z_]+\(/ or
-            line =~ ~r/on_mount\(?\s*PhoenixKitWeb\.CSP\b/,
+          line =~ @core_call or line =~ @core_on_mount,
           do: "#{path}:#{number}"
 
     assert offenders == [], Enum.join(offenders, "\n")
+  end
+
+  test "the core-call pattern matches what it is meant to" do
+    assert "PhoenixKitWeb.CSP.nonce(:script)" =~ @core_call
+    assert "  on_mount PhoenixKitWeb.CSP" =~ @core_on_mount
+    assert "  on_mount(PhoenixKitWeb.CSP)" =~ @core_on_mount
+    # The module's own wrapper does not match: it names core's module nowhere in a call.
+    refute "PhoenixKitTemplatesEditor.Web.CSP.nonce(:script)" =~ @core_call
+    refute "PhoenixKitTemplatesEditor.Web.CSP.nonce(:script)" =~ @core_on_mount
+    refute "on_mount PhoenixKitTemplatesEditor.Web.ScopeHook" =~ @core_on_mount
   end
 
   describe "PhoenixKitTemplatesEditor.Web.CSP" do

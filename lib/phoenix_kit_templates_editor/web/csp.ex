@@ -83,12 +83,15 @@ defmodule PhoenixKitTemplatesEditor.Web.CSP do
   @doc """
   `html` with the page's style nonce on its `<style>` tags, for the `srcdoc`
   of a preview frame, as core's `PhoenixKitWeb.CSP.stamp_styles/2` does it;
-  `html` as it is without a nonce, or where the installed core has no such
-  function. Core decides which messages it leaves alone.
+  `html` as it is without a nonce (the core call is skipped, no core has to
+  be trusted with `nil`), or where the installed core has no such function.
   """
   @spec stamp_styles(String.t()) :: String.t()
   def stamp_styles(html) when is_binary(html) do
-    core(:stamp_styles, [html, nonce(:style)], html)
+    case nonce(:style) do
+      nil -> html
+      nonce -> core(:stamp_styles, [html, nonce], html)
+    end
   end
 
   # The one call into core. `apply/3`, because the core floor has no such
