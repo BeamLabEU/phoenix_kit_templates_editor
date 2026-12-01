@@ -33,14 +33,30 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
     offenders =
       for path <- Path.wildcard("lib/**/*.{ex,heex}"),
           {opening, number} <- tag_openings(path),
-          not String.contains?(opening, "src="),
-          not String.contains?(opening, "ColocatedHook"),
-          not (opening =~ "CSP.nonce("),
+          not allowed_tag?(opening),
           do: "#{path}:#{number}"
 
     assert offenders == [],
            "inline tags without a nonce (feature-detect `PhoenixKitWeb.CSP.nonce/1`, " <>
              "see AGENTS.md, \"Content-Security-Policy\"):\n" <> Enum.join(offenders, "\n")
+  end
+
+  defp allowed_tag?("<script" <> _ = tag) do
+    tag =~ ~r/\ssrc\s*=/ or tag =~ ~r/\s:type=\{Phoenix.LiveView.ColocatedHook\}/ or
+      tag =~ ~r/\snonce=\{(?:PhoenixKitTemplatesEditor\.Web\.)?CSP\.nonce\(:script\)\}/
+  end
+
+  defp allowed_tag?("<style" <> _ = tag) do
+    tag =~ ~r/\snonce=\{(?:PhoenixKitTemplatesEditor\.Web\.)?CSP\.nonce\(:style\)\}/
+  end
+
+  test "an inline tag needs its own kind of nonce" do
+    assert allowed_tag?("<style nonce={CSP.nonce(:style)}>")
+    assert allowed_tag?("<script nonce={CSP.nonce(:script)}>")
+    assert allowed_tag?(~s(<script src="/assets/editor.js">))
+    refute allowed_tag?("<style nonce={CSP.nonce(:script)}>")
+    refute allowed_tag?("<script data-nonce={CSP.nonce(:script)}>")
+    refute allowed_tag?(~s(<script data-src="editor.js">))
   end
 
   # Leaf renders an inline `<style>` and `<script>` of its own, which the check above cannot
@@ -85,6 +101,10 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
     refute both_nonces?(tag)
     assert [tag] = leaf_renders("<.live_component module={Leaf} #{nonces}>x</.live_component>")
     assert both_nonces?(tag)
+
+    # A nonce lookup in another attribute cannot satisfy script_nonce.
+    misplaced = String.replace(nonces, "script_nonce={", ~s(script_nonce={nil} other={))
+    refute both_nonces?("<.live_component module={Leaf} #{misplaced} />")
   end
 
   # A `srcdoc` frame inherits the page's policy: a previewed e-mail's `<style>` needs the
@@ -112,8 +132,9 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
   end
 
   defp both_nonces?(tag) do
-    tag =~ ~r/\sscript_nonce=\{[^\n]*CSP\.nonce\(:script\)/ and
-      tag =~ ~r/\sstyle_nonce=\{[^\n]*CSP\.nonce\(:style\)/
+    tag =~
+      ~r/\sscript_nonce=\{\s*(?:PhoenixKitTemplatesEditor\.Web\.)?CSP\.nonce\(:script\)\s*(?:\|\|\s*"")?\s*\}/ and
+      tag =~ ~r/\sstyle_nonce=\{\s*(?:PhoenixKitTemplatesEditor\.Web\.)?CSP\.nonce\(:style\)\s*\}/
   end
 
   # `nonce={…}` is HEEx. In a plain string it is rendered as written, a literal attribute
