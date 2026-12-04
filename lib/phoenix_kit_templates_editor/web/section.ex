@@ -164,7 +164,7 @@ defmodule PhoenixKitTemplatesEditor.Web.Section do
   defp assign_uncommitted(socket), do: socket
 
   defp no_write_reason({:error, :disabled}),
-    do: gettext("The templates editor is switched off: the templates are shown read only.")
+    do: gettext("The template editor is switched off: the templates are shown read only.")
 
   defp no_write_reason(_forbidden),
     do:
@@ -199,7 +199,7 @@ defmodule PhoenixKitTemplatesEditor.Web.Section do
         <.icon name="hero-exclamation-triangle" class="size-5 shrink-0" />
         <div>
           <p class="font-semibold">
-            {gettext("The templates editor is not configured correctly.")}
+            {gettext("The template editor is not configured correctly.")}
           </p>
           <ul class="list-disc list-inside text-sm">
             <li :for={message <- @errors}>{message}</li>

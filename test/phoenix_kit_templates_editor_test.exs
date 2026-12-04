@@ -36,7 +36,7 @@ defmodule PhoenixKitTemplatesEditorTest do
     end
 
     test "module_name/0 is the English name outside a translated locale" do
-      assert PhoenixKitTemplatesEditor.module_name() == "Templates editor"
+      assert PhoenixKitTemplatesEditor.module_name() == "Template Editor"
     end
 
     test "enabled?/0 returns false without a database instead of raising" do
@@ -57,7 +57,7 @@ defmodule PhoenixKitTemplatesEditorTest do
 
       assert %{key: key, label: label, icon: icon, description: description} = meta
       assert key == PhoenixKitTemplatesEditor.module_key()
-      assert label == "Templates editor"
+      assert label == "Template Editor"
       assert icon == "hero-document-text"
       assert is_binary(description) and description != ""
     end

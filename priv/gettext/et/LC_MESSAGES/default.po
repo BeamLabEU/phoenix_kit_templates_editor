@@ -26,12 +26,12 @@ msgstr "Kirjade mallid"
 #: lib/phoenix_kit_templates_editor.ex:50
 #: lib/phoenix_kit_templates_editor.ex:84
 #, elixir-autogen, elixir-format
-msgid "Templates editor"
+msgid "Template Editor"
 msgstr "Mallide redaktor"
 
 #: lib/phoenix_kit_templates_editor/web/section.ex:202
 #, elixir-autogen, elixir-format
-msgid "The templates editor is not configured correctly."
+msgid "The template editor is not configured correctly."
 msgstr "Mallide redaktor on valesti seadistatud."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:2533
@@ -447,7 +447,7 @@ msgstr "Näita, mis on git'i commit'imata"
 
 #: lib/phoenix_kit_templates_editor/web/section.ex:167
 #, elixir-autogen, elixir-format
-msgid "The templates editor is switched off: the templates are shown read only."
+msgid "The template editor is switched off: the templates are shown read only."
 msgstr "Mallide redaktor on välja lülitatud: mallid on ainult vaatamiseks."
 
 #: lib/phoenix_kit_templates_editor/web/section.ex:226

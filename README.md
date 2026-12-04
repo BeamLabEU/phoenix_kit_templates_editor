@@ -9,18 +9,16 @@ Your templates stay yours: one directory of files in your app, deployed with
 your code. This package is only the tool, plus a block of config that tells it
 which templates are yours and how to show them.
 
-> Status: 0.1.0, unreleased.
-
 ## Installation
 
 ```elixir
 # mix.exs
-{:phoenix_kit_templates_editor, "~> 0.1"}
+{:phoenix_kit_templates_editor, "~> 0.3"}
 ```
 
 Then `mix deps.get`. PhoenixKit discovers the module by itself — no config line
 in `:phoenix_kit, :modules` is needed. Switch it on at **Admin › Modules**
-(*Templates editor*); it is off by default, and a switched-off module shows no
+(*Template Editor*); it is off by default, and a switched-off module shows no
 menu item and refuses the page.
 
 Requires `phoenix_kit` 3.5.0 or later (below 4.0).

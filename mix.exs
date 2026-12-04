@@ -16,7 +16,7 @@ defmodule PhoenixKitTemplatesEditor.MixProject do
 
       # Hex
       description:
-        "Email templates editor for PhoenixKit — a page in Settings " <>
+        "Email template editor for PhoenixKit — a page in Settings " <>
           "for the host's phoenix_kit_templates files",
       package: package(),
 

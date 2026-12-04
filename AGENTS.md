@@ -9,6 +9,7 @@ A PhoenixKit module that edits the host's email template files — the `phoenix_
 - **Depends on:** `phoenix_kit` `>= 3.5.0 and < 4.0.0` (Hex; floor 3.5.0, ceiling open through every core 3.x), `phoenix_kit_templates` `~> 0.2.5` (hard: the file API, first in 0.2.3; `Substitution.split/1`, 0.2.5 — the placeholders are never parsed by a copy of the library's regex), `phoenix_live_view` `~> 1.1`, `gettext` `~> 1.0`, `leaf` `~> 0.11.0 or ~> 0.12.0 or ~> 0.13.0` (the body's editor; its JavaScript is loaded by core's lazy `Leaf` hook in `window.PhoenixKitHooks`). No sibling `phoenix_kit_*` module deps.
 - **Consumed by:** host apps only.
 - **Admin surface:** one Settings tab (`settings_tabs/0`, id `:admin_settings_templates_editor`, path `email-templates`, `live_view: {Web.SettingsLive, :index}`; core generates the route) and a card on Admin › Modules. `email_settings_sections/0` is `[]`: core's email settings page has no link-only entry, only embedded sections.
+- **Display name** "Template Editor" (`module_name/0` and the permission label; singular, Title Case like the sibling modules). The page it adds is "Email templates".
 - **Module key** `"templates_editor"`; settings prefix `templates_editor_` (one key: `templates_editor_enabled`, default off). Sub-permission `templates_editor.write`.
 
 ## What this module does NOT do

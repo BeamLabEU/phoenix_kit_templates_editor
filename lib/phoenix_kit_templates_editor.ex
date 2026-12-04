@@ -47,7 +47,7 @@ defmodule PhoenixKitTemplatesEditor do
   def module_key, do: @module_key
 
   @impl PhoenixKit.Module
-  def module_name, do: gettext("Templates editor")
+  def module_name, do: gettext("Template Editor")
 
   @impl PhoenixKit.Module
   @doc """
@@ -81,7 +81,7 @@ defmodule PhoenixKitTemplatesEditor do
     %{
       key: @module_key,
       # Raw msgids: core translates them through `gettext_backend` at render.
-      label: gettext_noop("Templates editor"),
+      label: gettext_noop("Template Editor"),
       icon: "hero-document-text",
       description: "Email template files: view them on the Email templates page of Settings",
       gettext_backend: PhoenixKitTemplatesEditor.Gettext,
