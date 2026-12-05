@@ -308,7 +308,8 @@ throws or exits is logged and never takes the page down.
   PhoenixKit's list — and the files without a language are its last entry,
   *Default*. The variables and the preview are collapsible sections. There is
   no introduction or hint text at the top — only, while the config names
-  nothing to edit (`name_prefixes` and `overridable` both empty), a notice
+  nothing to edit (`name_prefixes`, `overridable` and `layout_groups` empty,
+  `shared_layout_editable` off), a notice
   listing the keys to set — and the project's own
   `README.<language>.md` beside the templates is not shown on the page (the
   files stay in the folder; the template list skips files in the root).

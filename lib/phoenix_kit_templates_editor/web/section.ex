@@ -8,8 +8,9 @@ defmodule PhoenixKitTemplatesEditor.Web.Section do
 
     * says, where the files are editable but not by this user, why they are
       read only;
-    * says, while the config names nothing to edit (`name_prefixes` and
-      `overridable` both empty, as on a host with no config yet), which keys
+    * says, while the config names nothing to edit (`name_prefixes`,
+      `overridable` and `layout_groups` empty, `shared_layout_editable`
+      off, as on a host with no config yet), which keys
       are missing — the page's one piece of setup text;
     * says when the templates directory is not the one core reads emails
       from (so "Preview emails" does not offer them);
@@ -182,7 +183,17 @@ defmodule PhoenixKitTemplatesEditor.Web.Section do
   # to work with: it sees none of the site's own templates and may replace no
   # email core or a module sends. A host that names either is set up, and a
   # read-only page there (production) is its choice, not something to explain.
-  defp setup_notes(%Config{name_prefixes: [], overridable: []} = config) do
+  # So is one that gives the editor layouts only (`layout_groups`, the shared
+  # parts with `shared_layout_editable`): `Names.check/2` lets those in
+  # without a name prefix, and the page has something to edit.
+  defp setup_notes(
+         %Config{
+           name_prefixes: [],
+           overridable: [],
+           layout_groups: [],
+           shared_layout_editable: false
+         } = config
+       ) do
     [
       {"name_prefixes: []", gettext("None of the site's own templates are shown.")},
       {"overridable: []",

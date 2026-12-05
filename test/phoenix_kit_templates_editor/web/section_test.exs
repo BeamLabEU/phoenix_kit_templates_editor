@@ -165,6 +165,19 @@ defmodule PhoenixKitTemplatesEditor.Web.SectionTest do
       refute has_element?(mount_section(), "#templates-editor-setup")
     end
 
+    # Layouts alone are something to edit: `Names.check/2` lets a group's
+    # parts and the shared ones in without any name prefix.
+    test "gone with layouts only: layout_groups, shared_layout_editable", %{tmp_dir: root} do
+      configure(root: root, layout_groups: ["shop"])
+      refute has_element?(mount_section(), "#templates-editor-setup")
+
+      configure(root: root, layout_group: "shop")
+      refute has_element?(mount_section(), "#templates-editor-setup")
+
+      configure(root: root, shared_layout_editable: true)
+      refute has_element?(mount_section(), "#templates-editor-setup")
+    end
+
     test "in the page's language", %{tmp_dir: root} do
       configure(root: root)
 

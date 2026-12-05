@@ -1,0 +1,8 @@
+# main since v0.3.0 — follow-up
+
+Claude review (see `CLAUDE_REVIEW.md`): the setup notice no longer claims
+nothing is editable on a host that configures layouts only —
+`Web.Section.setup_notes/1` also requires `layout_groups: []` and
+`shared_layout_editable: false`, matching what `Names.check/2` lets in without
+a name prefix. Locked by a section test for each of `layout_groups`,
+`layout_group` and `shared_layout_editable`.
