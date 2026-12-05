@@ -40,3 +40,8 @@ AGENTS.md updated to the four keys.
 **NITPICK** (not changed) On the locked core 3.10.0 the preview's `<style>`
 stamping is a no-op (no `stamp_styles/2` yet), as the README and AGENTS.md
 say; nothing to do in this module until a core ships it.
+
+**BUG - MEDIUM** (fixed, pre-existing) `docs/0`'s `source_ref: @version`
+points HexDocs' source links at `…/tree/0.3.1`, but the repository's tags are
+`v`-prefixed (`v0.3.0`), so every "View source" link on HexDocs led to a ref
+that does not exist. Now `source_ref: "v#{@version}"`, the form of the tags.

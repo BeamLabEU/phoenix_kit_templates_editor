@@ -6,3 +6,6 @@ nothing is editable on a host that configures layouts only —
 `shared_layout_editable: false`, matching what `Names.check/2` lets in without
 a name prefix. Locked by a section test for each of `layout_groups`,
 `layout_group` and `shared_layout_editable`.
+
+HexDocs source links: `docs/0` sets `source_ref: "v#{@version}"`, matching the
+`v`-prefixed tags (was the bare version, a ref that does not exist).

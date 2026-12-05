@@ -147,7 +147,7 @@ defmodule PhoenixKitTemplatesEditor.MixProject do
   defp docs do
     [
       main: "PhoenixKitTemplatesEditor",
-      source_ref: @version
+      source_ref: "v#{@version}"
     ]
   end
 end
