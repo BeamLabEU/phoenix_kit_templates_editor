@@ -8,6 +8,9 @@ defmodule PhoenixKitTemplatesEditor.Web.Section do
 
     * says, where the files are editable but not by this user, why they are
       read only;
+    * says, while the config names nothing to edit (`name_prefixes` and
+      `overridable` both empty, as on a host with no config yet), which keys
+      are missing — the page's one piece of setup text;
     * says when the templates directory is not the one core reads emails
       from (so "Preview emails" does not offer them);
     * where the files are editable, lists those not committed to git
@@ -98,6 +101,7 @@ defmodule PhoenixKitTemplatesEditor.Web.Section do
       errors: [],
       can_write: write == :ok,
       no_write: if(config.editable and write != :ok, do: no_write_reason(write)),
+      setup: setup_notes(config),
       catalog_off: config.catalog and not Catalog.root_read_by_core?(config),
       authorize: authorizer(scope),
       journal: journaller(scope)
@@ -173,6 +177,24 @@ defmodule PhoenixKitTemplatesEditor.Web.Section do
         permission: gettext("Edit email templates")
       )
 
+  # What a config that loaded still leaves the page without, as `{the key as
+  # the config has it, what that means}`. Only while the editor has nothing
+  # to work with: it sees none of the site's own templates and may replace no
+  # email core or a module sends. A host that names either is set up, and a
+  # read-only page there (production) is its choice, not something to explain.
+  defp setup_notes(%Config{name_prefixes: [], overridable: []} = config) do
+    [
+      {"name_prefixes: []", gettext("None of the site's own templates are shown.")},
+      {"overridable: []",
+       gettext("No email that PhoenixKit or its modules send can be replaced.")}
+    ] ++
+      if config.editable,
+        do: [],
+        else: [{"editable: false", gettext("The files cannot be changed here.")}]
+  end
+
+  defp setup_notes(%Config{}), do: []
+
   # The site's own origin, for images (its logo) in the preview frame.
   defp image_origins do
     case URI.parse(Routes.base_url()) do
@@ -208,6 +230,34 @@ defmodule PhoenixKitTemplatesEditor.Web.Section do
       </div>
 
       <%= if @config do %>
+        <div
+          :if={@setup != []}
+          id="templates-editor-setup"
+          role="alert"
+          class="alert alert-info alert-soft"
+        >
+          <.icon name="hero-information-circle" class="size-5 shrink-0" />
+          <div class="text-sm">
+            <p class="font-semibold">
+              {gettext("The template editor is not set up yet.")}
+            </p>
+            <p>
+              {gettext(
+                "Nothing can be edited here until the application's configuration (%{block}) says what to show:",
+                block: "config :phoenix_kit_templates_editor"
+              )}
+            </p>
+            <ul class="list-disc list-inside">
+              <li :for={{key, meaning} <- @setup}>
+                <code class="font-mono text-xs">{key}</code> — {meaning}
+              </li>
+            </ul>
+            <p>
+              {gettext("Every key is described in the package's README, under Configuration.")}
+            </p>
+          </div>
+        </div>
+
         <div
           :if={@no_write}
           id="templates-editor-no-write"

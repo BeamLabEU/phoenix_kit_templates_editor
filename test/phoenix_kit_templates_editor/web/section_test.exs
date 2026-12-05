@@ -132,12 +132,63 @@ defmodule PhoenixKitTemplatesEditor.Web.SectionTest do
     end
   end
 
+  describe "the setup notice" do
+    test "a host with no config: the page says which keys leave it empty", %{tmp_dir: root} do
+      configure(root: root)
+      view = mount_section()
+
+      assert has_element?(view, "#templates-editor-setup", "not set up yet")
+      assert has_element?(view, "#templates-editor-setup code", "name_prefixes: []")
+      assert has_element?(view, "#templates-editor-setup code", "overridable: []")
+      assert has_element?(view, "#templates-editor-setup code", "editable: false")
+      # The template on disk is not listed, which is what the notice explains.
+      refute has_element?(view, "#templates-editor button[phx-value-name=shop_offer]")
+      refute render(view) =~ root
+    end
+
+    test "editable: true alone: the notice stays, without the editable line", %{tmp_dir: root} do
+      configure(root: root, editable: true)
+      view = mount_section()
+
+      assert has_element?(view, "#templates-editor-setup code", "name_prefixes: []")
+      refute has_element?(view, "#templates-editor-setup code", "editable")
+    end
+
+    test "gone once the config names something to edit", %{tmp_dir: root} do
+      base_config(root)
+      refute has_element?(mount_section(), "#templates-editor-setup")
+
+      configure(root: root, overridable: ["welcome"])
+      refute has_element?(mount_section(), "#templates-editor-setup")
+
+      configure(root: root, overridable: :all)
+      refute has_element?(mount_section(), "#templates-editor-setup")
+    end
+
+    test "in the page's language", %{tmp_dir: root} do
+      configure(root: root)
+
+      assert has_element?(
+               mount_section(locale: "ru"),
+               "#templates-editor-setup",
+               "Редактор шаблонов ещё не настроен."
+             )
+
+      assert has_element?(
+               mount_section(locale: "et"),
+               "#templates-editor-setup",
+               "Mallide redaktor on veel seadistamata."
+             )
+    end
+  end
+
   test "no introduction and no hints on the page", %{tmp_dir: root} do
     base_config(root, editable: true)
     view = mount_section()
 
     refute has_element?(view, "#templates-editor-intro")
     refute has_element?(view, "#templates-editor-hints")
+    refute has_element?(view, "#templates-editor-setup")
   end
 
   test "catalog: true with a root core does not read: said on the tab", %{tmp_dir: root} do

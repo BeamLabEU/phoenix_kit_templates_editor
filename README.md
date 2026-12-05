@@ -21,6 +21,11 @@ in `:phoenix_kit, :modules` is needed. Switch it on at **Admin › Modules**
 (*Template Editor*); it is off by default, and a switched-off module shows no
 menu item and refuses the page.
 
+With no config the page opens and has nothing to edit: it shows none of your
+templates, replaces none of PhoenixKit's emails and writes no file. It says so,
+naming the keys to set (`name_prefixes`, `overridable`, `editable`); see
+[Configuration](#configuration).
+
 Requires `phoenix_kit` 3.5.0 or later (below 4.0).
 
 ### No hook for the scope
@@ -302,7 +307,9 @@ throws or exits is logged and never takes the page down.
   PhoenixKit's language switcher — the languages of `locales`, named by
   PhoenixKit's list — and the files without a language are its last entry,
   *Default*. The variables and the preview are collapsible sections. There is
-  no introduction or hint text at the top, and the project's own
+  no introduction or hint text at the top — only, while the config names
+  nothing to edit (`name_prefixes` and `overridable` both empty), a notice
+  listing the keys to set — and the project's own
   `README.<language>.md` beside the templates is not shown on the page (the
   files stay in the folder; the template list skips files in the root).
 - **Not committed yet.** Where `editable: true`, a button lists the files under
