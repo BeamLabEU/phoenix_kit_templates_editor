@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.3.1 - 2026-12-05
+
+### Added
+
+- **The editor works under a nonce-based Content-Security-Policy** (core 3.10
+  and later): the Leaf editor of a letter's body gets the page's script and
+  style nonces (`style_nonce` needs Leaf 0.13.5; an older Leaf ignores it and
+  puts the script nonce on both of its inline tags), and the e-mail
+  preview's `srcdoc` gets the style nonce on its `<style>` tags where core has
+  `PhoenixKitWeb.CSP.stamp_styles/2`. Every call into core goes through
+  `PhoenixKitTemplatesEditor.Web.CSP`, feature-detected, so the core floor
+  stays at 3.5.0 and an older core renders as before. A host that embeds
+  `Web.Editor` or `Web.Section` outside core's live sessions adds
+  `session: {PhoenixKitWeb.CSP, :live_session, []}` and
+  `on_mount PhoenixKitWeb.CSP` to its own.
+- **A setup notice while the config names nothing to edit** (`name_prefixes`,
+  `overridable` and `layout_groups` empty, `shared_layout_editable` off, as on
+  a host with no config yet): it lists the keys to set, and `editable` while
+  that is off. It is the page's one piece of setup text and goes once any of
+  them is set.
+
+### Changed
+
+- **The display name is "Template Editor"** (`module_name/0`, the permission
+  label, the page's messages and the Hex description), singular and in Title
+  Case like the other PhoenixKit modules. The module key, the permission keys
+  and the settings key are unchanged.
+
+### Fixed
+
+- **HexDocs' "View source" links** name the release's tag (`source_ref:
+  "v#{@version}"`); they pointed at the bare version, which is no ref in the
+  repository.
+
 ## 0.3.0 - 2026-11-23
 
 ### Added
