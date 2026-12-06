@@ -1,17 +1,31 @@
 # Changelog
 
-## 0.3.1 - 2026-12-05
+## 0.3.1 - 2026-12-06
+
+### Changed
+
+- **Requires `phoenix_kit` 3.11.0 or later** (`>= 3.11.0 and < 4.0.0`; was
+  3.5.0) **and `leaf` `~> 0.14.0`** (was `~> 0.11.0 or ~> 0.12.0 or
+  ~> 0.13.0`). Core 3.11 requires Leaf 0.14, which 0.3.0 does not admit, so
+  0.3.0 cannot be installed alongside core 3.11; this release can. A host on
+  an older core stays on 0.3.0.
+- **A frame letter opens in the mode chosen last, like any other**, without
+  the note that the visual mode drops its room. Leaf 0.14 keeps empty lines
+  as part of the document, so several blank lines in a row (room a writer
+  types into) survive the visual mode as empty lines and are written back as
+  they were.
+- **The display name is "Template Editor"** (`module_name/0`, the permission
+  label, the page's messages and the Hex description), singular and in Title
+  Case like the other PhoenixKit modules. The module key, the permission keys
+  and the settings key are unchanged.
 
 ### Added
 
-- **The editor works under a nonce-based Content-Security-Policy** (core 3.10
-  and later): the Leaf editor of a letter's body gets the page's script and
-  style nonces (`style_nonce` needs Leaf 0.13.5; an older Leaf ignores it and
-  puts the script nonce on both of its inline tags), and the e-mail
-  preview's `srcdoc` gets the style nonce on its `<style>` tags where core has
-  `PhoenixKitWeb.CSP.stamp_styles/2`. Every call into core goes through
-  `PhoenixKitTemplatesEditor.Web.CSP`, feature-detected, so the core floor
-  stays at 3.5.0 and an older core renders as before. A host that embeds
+- **The editor works under a nonce-based Content-Security-Policy**
+  (`config :phoenix_kit, csp_nonce_assign_key: …`): the Leaf editor of a
+  letter's body gets the page's script and style nonces, and the e-mail
+  preview's `srcdoc` gets the style nonce on the e-mail's `<style>` tags
+  (core's `PhoenixKitWeb.CSP.stamp_styles/2`). A host that embeds
   `Web.Editor` or `Web.Section` outside core's live sessions adds
   `session: {PhoenixKitWeb.CSP, :live_session, []}` and
   `on_mount PhoenixKitWeb.CSP` to its own.
@@ -20,13 +34,6 @@
   a host with no config yet): it lists the keys to set, and `editable` while
   that is off. It is the page's one piece of setup text and goes once any of
   them is set.
-
-### Changed
-
-- **The display name is "Template Editor"** (`module_name/0`, the permission
-  label, the page's messages and the Hex description), singular and in Title
-  Case like the other PhoenixKit modules. The module key, the permission keys
-  and the settings key are unchanged.
 
 ### Fixed
 
