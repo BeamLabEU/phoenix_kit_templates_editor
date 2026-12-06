@@ -27,19 +27,18 @@ defmodule PhoenixKitTemplatesEditor.Web.Editor.PreviewPane do
       <p id={"#{@id}-preview-subject"} class="break-words text-sm">
         <span class="opacity-60">{gettext("Subject:")}</span> {@subject}
       </p>
-      <%!-- A wrapper carries the id: `nav_tabs` has an `id` attribute only from core 3.6.0. --%>
-      <div :if={@text != :none and not @single} id={"#{@id}-preview-tabs"}>
-        <.nav_tabs
-          active_tab={to_string(@tab)}
-          on_change="preview_tab"
-          target={@myself}
-          variant={:border}
-          tabs={[
-            %{id: "html", label: part_title(:html)},
-            %{id: "text", label: part_title(:text)}
-          ]}
-        />
-      </div>
+      <.nav_tabs
+        :if={@text != :none and not @single}
+        id={"#{@id}-preview-tabs"}
+        active_tab={to_string(@tab)}
+        on_change="preview_tab"
+        target={@myself}
+        variant={:border}
+        tabs={[
+          %{id: "html", label: part_title(:html)},
+          %{id: "text", label: part_title(:text)}
+        ]}
+      />
       <%!-- bg-white, not a theme colour: an email is drawn on white whatever the admin theme. --%>
       <%!-- Nothing in an edited template runs (no allow-scripts), leaks the
            admin page's address, or loads anything from outside but images
@@ -53,7 +52,7 @@ defmodule PhoenixKitTemplatesEditor.Web.Editor.PreviewPane do
         sandbox=""
         referrerpolicy="no-referrer"
         csp={@csp}
-        srcdoc={PhoenixKitTemplatesEditor.Web.CSP.stamp_styles(with_policy(@html, @csp))}
+        srcdoc={PhoenixKitWeb.CSP.stamp_styles(with_policy(@html, @csp))}
         title={gettext("Preview")}
         class="h-[32rem] w-full rounded-box border border-base-300 bg-white"
       ></iframe>

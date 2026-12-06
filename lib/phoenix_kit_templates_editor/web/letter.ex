@@ -35,7 +35,13 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
   hand-edited HTML back into Markdown. The toolbar is Leaf's `:simple` one:
   what a letter carries — undo and redo, bold, italic, lists, a link, clear
   formatting — and, since that preset cannot be trimmed further, strike-through,
-  inline code and emoji, all of which the letter's renderer draws.
+  inline code and emoji, all of which the letter's renderer draws. A letter
+  opens in the mode the writer chose last.
+
+  A frame letter's room — several blank lines in a row, where a writer types
+  in (`Body.room?/1`) — is kept by both modes: Leaf (0.14) draws each blank
+  line beyond the one between two paragraphs as an empty line and writes it
+  back as it was.
   """
 
   use PhoenixKitWeb, :html
@@ -52,8 +58,7 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
           content: String.t(),
           dirty?: boolean(),
           markdown: String.t() | nil,
-          retained: String.t() | nil,
-          room?: boolean()
+          retained: String.t() | nil
         }
 
   @doc "Is the open template a letter?"
@@ -88,8 +93,7 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
           content: content,
           dirty?: retained != nil,
           markdown: retained,
-          retained: retained,
-          room?: Body.room?(content)
+          retained: retained
         }
       end
 
@@ -97,19 +101,9 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
       body: body,
       pending_body_action: nil,
       focused_body: nil,
-      body_mode: mode_for(socket.assigns, body),
       body_rev: rev
     )
   end
-
-  # A letter with room left on purpose (`Body.room?/1`) opens in Markdown
-  # mode: the visual editor cannot hold more than one blank line in a row, so
-  # a first edit there would drop the room without a word. Any other letter
-  # opens in the mode the writer chose last, and the one after a frame letter
-  # in the default mode again.
-  defp mode_for(_assigns, %{room?: true}), do: :markdown
-  defp mode_for(%{body: %{room?: true}}, _body), do: :visual
-  defp mode_for(%{body_mode: mode}, _body), do: mode
 
   @doc """
   What Leaf opens with: the Markdown file, else the text file as Markdown,
@@ -183,15 +177,6 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
     ~H"""
     <div id={@id} class="flex min-w-0 flex-col gap-1">
       <span class="text-sm font-semibold">{gettext("Body")}</span>
-      <p
-        :if={@body.room? and @mode == :visual}
-        id={"#{@id}-room-note"}
-        class="text-xs text-warning"
-      >
-        {gettext(
-          "This letter leaves room for text: several blank lines in a row. The visual mode keeps only one of them; use the Markdown mode to keep them all."
-        )}
-      </p>
       <.live_component
         module={Leaf}
         id={@body.doc}
@@ -204,8 +189,8 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
         placeholder={gettext("Write the letter here")}
         height="420px"
         debounce={400}
-        script_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:script) || ""}
-        style_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:style)}
+        script_nonce={PhoenixKitWeb.CSP.nonce(:script) || ""}
+        style_nonce={PhoenixKitWeb.CSP.nonce(:style)}
       />
     </div>
     """

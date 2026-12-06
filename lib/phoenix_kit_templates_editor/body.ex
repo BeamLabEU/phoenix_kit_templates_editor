@@ -471,8 +471,9 @@ defmodule PhoenixKitTemplatesEditor.Body do
   @doc """
   Whether `markdown` has room left on purpose: more than one blank line in a
   row between two paragraphs — the place a writer types into in a letter that
-  is a frame. Markdown reads any such run as one paragraph break, so a visual
-  editor cannot hold it; the source and the text version do.
+  is a frame. The renderer reads any such run as one paragraph break, so the
+  letter's HTML shows one; Leaf (in either mode, as empty lines), the source
+  and the text version keep them all.
   """
   @spec room?(String.t()) :: boolean()
   def room?(markdown) when is_binary(markdown), do: Regex.match?(rx(:room), String.trim(markdown))

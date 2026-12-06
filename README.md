@@ -26,7 +26,7 @@ templates, replaces none of PhoenixKit's emails and writes no file. It says so,
 naming the keys to set (`name_prefixes`, `overridable`, `editable`); see
 [Configuration](#configuration).
 
-Requires `phoenix_kit` 3.5.0 or later (below 4.0).
+Requires `phoenix_kit` 3.11.0 or later (below 4.0).
 
 ### No hook for the scope
 
@@ -49,7 +49,7 @@ compilers: [:phoenix_kit_js_sources, :phoenix_live_view] ++ Mix.compilers()
 ```
 
 Without it the panel still works: a click puts the variable at the end of the
-body instead. The bundle is admin-scoped (core 3.6 and later): public pages do
+body instead. The bundle is admin-scoped: public pages do
 not download it; the admin page fetches it with PhoenixKit's admin bundle.
 
 ### The letter's body: Leaf
@@ -64,9 +64,9 @@ HTML file keeps that file in a code field with a note. Headers, footers and
 layouts keep their code fields. *Text version* in the template's actions shows
 the derived text, read only.
 
-The module depends on `leaf` (`~> 0.11.0 or ~> 0.12.0 or ~> 0.13.0`). Leaf is a
+The module depends on `leaf` (`~> 0.14.0`, as core 3.11 does). Leaf is a
 LiveComponent with a JavaScript hook, and PhoenixKit already takes care of it:
-core 3.5 and later registers a lazy `Leaf` hook in `window.PhoenixKitHooks`
+it registers a lazy `Leaf` hook in `window.PhoenixKitHooks`
 that loads the installed copy of Leaf's `leaf.js` (copied to
 `priv/static/assets/vendor/lib/` by PhoenixKit's own asset step) the first time
 an editor mounts, so a page without one — a public page included — downloads
@@ -79,15 +79,13 @@ LiveSocket's `hooks`, as in Leaf's own README. The JS and the Hex package must
 be the same version, or the body stays on its loading text. Leaf's own buttons
 are in English.
 
-Under a nonce-based Content-Security-Policy the editor is given the page's
-nonces (core 3.10 and later, `config :phoenix_kit, csp_nonce_assign_key: …`).
-A `style-src` that allows nonced styles only needs `leaf` 0.13.5 or later, in
-the Hex package and in the JavaScript the page serves: with a style nonce Leaf
-hands its inline styles to the hook, so an older `leaf.js` leaves the editor
-without its height. An older Leaf package has one nonce, the script one, for
-both of its inline tags. The e-mail preview keeps the e-mail's `<style>` under
-such a policy only with a core that has `PhoenixKitWeb.CSP.stamp_styles/2`
-(newer than 3.10.0).
+Under a nonce-based Content-Security-Policy (`config :phoenix_kit,
+csp_nonce_assign_key: …`) the editor is given the page's nonces: Leaf's inline
+`<script>` and `<style>` carry them, and so do the e-mail's `<style>` tags in
+the preview (in its `srcdoc` only, never in a file). With a style nonce Leaf
+hands its inline styles to its hook, so the `leaf.js` the page serves must be
+the Hex package's own version; an older one leaves the editor without its
+height.
 
 **What the first save changes in how a letter is built.** Core makes an
 email's HTML from the first of these that exists: the `html` file, the
@@ -116,16 +114,13 @@ starts with one, and the text version still keeps every line. Leaf's toolbar is 
 strike-through, inline code and emoji, which the preset cannot drop, and the
 phone toolbar's «Heading».
 
-**Known limits of the body.** Several blank lines in a row are one in Leaf's
-visual mode (it writes an empty paragraph as nothing) and in core's text
-version of a Markdown file. A letter with room left on purpose (more than one
-blank line in a row, where a writer of a frame letter types) is therefore
-opened in Markdown mode, where the run of blank lines is kept as typed and
-goes into both files; if the writer switches to the visual mode, the form says
-that only one blank line of each run survives an edit. A letter without room
-opens in the mode chosen last, except the one right after a frame letter,
-which opens in the visual mode again. A letter with room that is never edited keeps
-its files as they are.
+**Room left on purpose.** Several blank lines in a row (where a writer of a
+frame letter types) are kept in either mode: Leaf draws each blank line beyond
+the one between two paragraphs as an empty line and writes it back as it was,
+and the run goes into both files. The letter's HTML shows it as one paragraph
+break, as Markdown reads it; the text file this module derives keeps it. A
+letter opens in the mode chosen last. A letter with room that is never edited
+keeps its files as they are.
 
 A line that ends with a bare web address (`https://…`, any other `scheme://…`,
 `www.…`) is followed by

@@ -12,7 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100 != 11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10||n%100>=20) ? 1 : 2);\n"
 
 #: lib/phoenix_kit_templates_editor.ex:91
-#: lib/phoenix_kit_templates_editor/web/section.ex:177
+#: lib/phoenix_kit_templates_editor/web/section.ex:178
 #, elixir-autogen, elixir-format
 msgid "Edit email templates"
 msgstr "Редактирование шаблонов писем"
@@ -29,7 +29,7 @@ msgstr "Шаблоны писем"
 msgid "Template Editor"
 msgstr "Редактор шаблонов"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:224
+#: lib/phoenix_kit_templates_editor/web/section.ex:235
 #, elixir-autogen, elixir-format
 msgid "The template editor is not configured correctly."
 msgstr "Редактор шаблонов настроен неверно."
@@ -135,7 +135,7 @@ msgstr "Markdown → HTML"
 msgid "Messages"
 msgstr "Письма"
 
-#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:61
+#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:60
 #, elixir-autogen, elixir-format
 msgid "No HTML."
 msgstr "HTML нет."
@@ -161,7 +161,7 @@ msgstr "Папка шаблонов не настроена."
 msgid "No templates yet."
 msgstr "Шаблонов пока нет."
 
-#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:65
+#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:64
 #, elixir-autogen, elixir-format
 msgid "No text."
 msgstr "Текста нет."
@@ -218,12 +218,12 @@ msgid "Nothing to convert: Markdown is empty."
 msgstr "Нечего преобразовывать: Markdown пуст."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3573
-#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:57
+#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:56
 #, elixir-autogen, elixir-format
 msgid "Preview"
 msgstr "Предпросмотр"
 
-#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:81
+#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:80
 #, elixir-autogen, elixir-format
 msgid "Preview unavailable: %{reason}"
 msgstr "Предпросмотр недоступен: %{reason}"
@@ -243,7 +243,7 @@ msgstr "Записывает Markdown, преобразованный в HTML, �
 msgid "Save"
 msgstr "Сохранить"
 
-#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:72
+#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:71
 #, elixir-autogen, elixir-format
 msgid "Save the template to preview it."
 msgstr "Сохраните шаблон, чтобы увидеть предпросмотр."
@@ -425,12 +425,12 @@ msgstr "%{file} больше %{size} КиБ: не прочитан."
 msgid "%{message} But: %{warning}"
 msgstr "%{message} Но: %{warning}"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:288
+#: lib/phoenix_kit_templates_editor/web/section.ex:299
 #, elixir-autogen, elixir-format
 msgid "Changed on this server and not yet committed to git:"
 msgstr "Изменено на этом сервере и ещё не закоммичено в git:"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:299
+#: lib/phoenix_kit_templates_editor/web/section.ex:310
 #, elixir-autogen, elixir-format
 msgid "Everything here is committed to git."
 msgstr "Здесь всё закоммичено в git."
@@ -440,17 +440,17 @@ msgstr "Здесь всё закоммичено в git."
 msgid "Not converted: %{part} cannot be read here."
 msgstr "Не преобразовано: %{part} здесь не читается."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:357
+#: lib/phoenix_kit_templates_editor/web/section.ex:368
 #, elixir-autogen, elixir-format
 msgid "Show what is not committed to git"
 msgstr "Показать, что не закоммичено в git"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:171
+#: lib/phoenix_kit_templates_editor/web/section.ex:172
 #, elixir-autogen, elixir-format
 msgid "The template editor is switched off: the templates are shown read only."
 msgstr "Редактор шаблонов выключен: шаблоны только для просмотра."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:276
+#: lib/phoenix_kit_templates_editor/web/section.ex:287
 #, elixir-autogen, elixir-format
 msgid "These templates are not offered to “Preview emails”: the templates directory is not the one the emails are read from."
 msgstr "Эти шаблоны не попадают в «Просмотр писем»: папка шаблонов — не та, из которой читаются письма."
@@ -747,14 +747,14 @@ msgid "Read again from disk."
 msgstr "Перечитано с диска."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:2913
-#: lib/phoenix_kit_templates_editor/web/section.ex:349
+#: lib/phoenix_kit_templates_editor/web/section.ex:360
 #, elixir-autogen, elixir-format
 msgid "Read the templates again from disk: after a change by hand or a git pull."
 msgstr "Перечитать шаблоны с диска: после ручной правки или git pull."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:2917
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3398
-#: lib/phoenix_kit_templates_editor/web/section.ex:347
+#: lib/phoenix_kit_templates_editor/web/section.ex:358
 #, elixir-autogen, elixir-format
 msgid "Reload"
 msgstr "Перечитать"
@@ -903,7 +903,7 @@ msgstr "Назад к списку"
 msgid "Default"
 msgstr "По умолчанию"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:175
+#: lib/phoenix_kit_templates_editor/web/section.ex:176
 #, elixir-autogen, elixir-format
 msgid "Editing needs the “%{permission}” permission: the templates are shown read only."
 msgstr "Для правки нужно право «%{permission}»: шаблоны показаны только для чтения."
@@ -924,12 +924,12 @@ msgstr "Смена языка или шаблона отбрасывает не�
 msgid "You do not have access to the email templates."
 msgstr "У вас нет доступа к шаблонам писем."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:339
+#: lib/phoenix_kit_templates_editor/web/section.ex:350
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Действия"
 
-#: lib/phoenix_kit_templates_editor/web/letter.ex:185
+#: lib/phoenix_kit_templates_editor/web/letter.ex:179
 #, elixir-autogen, elixir-format
 msgid "Body"
 msgstr "Текст письма"
@@ -970,7 +970,7 @@ msgstr "HTML этого письма написан вручную: Leaf его 
 msgid "Unsaved changes"
 msgstr "Несохранённые изменения"
 
-#: lib/phoenix_kit_templates_editor/web/letter.ex:204
+#: lib/phoenix_kit_templates_editor/web/letter.ex:189
 #, elixir-autogen, elixir-format
 msgid "Write the letter here"
 msgstr "Напишите письмо здесь"
@@ -1007,37 +1007,32 @@ msgstr "Заменить своим текстом"
 msgid "This email is protected and shown read only. Which emails may be replaced here is set in the application's configuration (the `overridable` key)."
 msgstr "Это письмо защищено и показано только для чтения. Какие письма можно заменять, задаётся в настройках системы (ключ `overridable`)."
 
-#: lib/phoenix_kit_templates_editor/web/letter.ex:191
-#, elixir-autogen, elixir-format
-msgid "This letter leaves room for text: several blank lines in a row. The visual mode keeps only one of them; use the Markdown mode to keep them all."
-msgstr "В этом письме оставлено место для текста: несколько пустых строк подряд. Визуальный режим сохраняет из них только одну; чтобы сохранить все, используйте режим Markdown."
-
-#: lib/phoenix_kit_templates_editor/web/section.ex:256
+#: lib/phoenix_kit_templates_editor/web/section.ex:267
 #, elixir-autogen, elixir-format
 msgid "Every key is described in the package's README, under Configuration."
 msgstr "Все ключи описаны в README пакета, в разделе Configuration."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:189
+#: lib/phoenix_kit_templates_editor/web/section.ex:200
 #, elixir-autogen, elixir-format
 msgid "No email that PhoenixKit or its modules send can be replaced."
 msgstr "Ни одно письмо, которое отправляют PhoenixKit и его модули, заменить нельзя."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:187
+#: lib/phoenix_kit_templates_editor/web/section.ex:198
 #, elixir-autogen, elixir-format
 msgid "None of the site's own templates are shown."
 msgstr "Собственные шаблоны сайта не показаны."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:245
+#: lib/phoenix_kit_templates_editor/web/section.ex:256
 #, elixir-autogen, elixir-format
 msgid "Nothing can be edited here until the application's configuration (%{block}) says what to show:"
 msgstr "Здесь нечего редактировать, пока в настройках системы (%{block}) не указано, что показывать:"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:193
+#: lib/phoenix_kit_templates_editor/web/section.ex:204
 #, elixir-autogen, elixir-format
 msgid "The files cannot be changed here."
 msgstr "Файлы здесь изменить нельзя."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:242
+#: lib/phoenix_kit_templates_editor/web/section.ex:253
 #, elixir-autogen, elixir-format
 msgid "The template editor is not set up yet."
 msgstr "Редактор шаблонов ещё не настроен."

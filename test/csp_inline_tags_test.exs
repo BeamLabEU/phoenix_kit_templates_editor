@@ -2,7 +2,7 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
   @moduledoc """
   The pages of this module work under a host Content-Security-Policy that allows inline code
   by nonce only (`script-src 'self' 'nonce-…'`): an inline `<style>` / `<script>` carries the
-  page's nonce (`PhoenixKitTemplatesEditor.Web.CSP.nonce/1`), the Leaf editor, which renders
+  page's nonce (`PhoenixKitWeb.CSP.nonce/1`), the Leaf editor, which renders
   its own, is given both nonces, and there is no inline event handler at all (no nonce can
   cover an attribute; a `phx-` binding or a hook in the module's bundle does that work).
 
@@ -21,16 +21,10 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
 
   # The opening tag of a component that may render Leaf, up to its own `>`: a value in `{…}`
   # (braces nested) or in quotes may hold a `>`, and a render with an inner block must not
-  # borrow the attributes of what is inside it. Copied to a module that renders Leaf as
-  # `<.leaf_editor>`: note that `style_nonce` written there warns on Leaf before 0.13.5.
+  # borrow the attributes of what is inside it.
   @component_tag ~r/<(?:\.live_component|(?:Leaf)?\.leaf_editor)(?![\w.])(?:(\{(?:[^{}]++|(?1))*+\})|"[^"]*+"|[^>{}"])*+>/
 
   @tag_opening ~r/<(script|style)\b[^>]*>/s
-
-  # A direct call to core's helper anywhere but csp.ex: `PhoenixKitWeb.CSP.foo(…)`, or the
-  # on_mount hook naming it, with or without parentheses (`on_mount PhoenixKitWeb.CSP`).
-  @core_call ~r/PhoenixKitWeb\.CSP\.[a-z_]+\(/
-  @core_on_mount ~r/\bon_mount\s*\(?\s*PhoenixKitWeb\.CSP\b/
 
   # Exempt: a colocated hook (`<script :type={Phoenix.LiveView.ColocatedHook}>`) is taken out
   # of the template by the compiler and is never rendered as an inline tag.
@@ -42,17 +36,17 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
           do: "#{path}:#{number}"
 
     assert offenders == [],
-           "inline tags without a nonce (feature-detect `PhoenixKitWeb.CSP.nonce/1`, " <>
+           "inline tags without a nonce (`PhoenixKitWeb.CSP.nonce/1`, " <>
              "see AGENTS.md, \"Content-Security-Policy\"):\n" <> Enum.join(offenders, "\n")
   end
 
   defp allowed_tag?("<script" <> _ = tag) do
     tag =~ ~r/\ssrc\s*=/ or tag =~ ~r/\s:type=\{Phoenix.LiveView.ColocatedHook\}/ or
-      tag =~ ~r/\snonce=\{(?:PhoenixKitTemplatesEditor\.Web\.)?CSP\.nonce\(:script\)\}/
+      tag =~ ~r/\snonce=\{(?:PhoenixKitWeb\.)?CSP\.nonce\(:script\)\}/
   end
 
   defp allowed_tag?("<style" <> _ = tag) do
-    tag =~ ~r/\snonce=\{(?:PhoenixKitTemplatesEditor\.Web\.)?CSP\.nonce\(:style\)\}/
+    tag =~ ~r/\snonce=\{(?:PhoenixKitWeb\.)?CSP\.nonce\(:style\)\}/
   end
 
   test "an inline tag needs its own kind of nonce" do
@@ -97,8 +91,8 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
   # A render with an inner block ends at its own `>`, whatever the elements inside carry.
   test "only the render's own attributes count" do
     nonces =
-      "script_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:script)} " <>
-        "style_nonce={PhoenixKitTemplatesEditor.Web.CSP.nonce(:style)}"
+      "script_nonce={PhoenixKitWeb.CSP.nonce(:script)} " <>
+        "style_nonce={PhoenixKitWeb.CSP.nonce(:style)}"
 
     block = "<.live_component module={Leaf}>\n  <x #{nonces} />\n</.live_component>"
 
@@ -114,7 +108,7 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
 
   # A `srcdoc` frame inherits the page's policy: a previewed e-mail's `<style>` needs the
   # page's nonce, in that attribute and nowhere else.
-  test "every srcdoc in lib/ goes through Web.CSP.stamp_styles/1" do
+  test "every srcdoc in lib/ goes through PhoenixKitWeb.CSP.stamp_styles/1" do
     frames =
       for path <- Path.wildcard("lib/**/*.{ex,heex}"),
           [value] <- Regex.scan(~r/\ssrcdoc=\{[^\n]*/, path |> File.read!() |> markup_source()),
@@ -124,7 +118,7 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
 
     offenders =
       for {path, value} <- frames,
-          not (value =~ "srcdoc={PhoenixKitTemplatesEditor.Web.CSP.stamp_styles("),
+          not (value =~ "srcdoc={PhoenixKitWeb.CSP.stamp_styles("),
           do: path
 
     assert offenders == [], inspect(offenders)
@@ -138,8 +132,8 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
 
   defp both_nonces?(tag) do
     tag =~
-      ~r/\sscript_nonce=\{\s*(?:PhoenixKitTemplatesEditor\.Web\.)?CSP\.nonce\(:script\)\s*(?:\|\|\s*"")?\s*\}/ and
-      tag =~ ~r/\sstyle_nonce=\{\s*(?:PhoenixKitTemplatesEditor\.Web\.)?CSP\.nonce\(:style\)\s*\}/
+      ~r/\sscript_nonce=\{\s*(?:PhoenixKitWeb\.)?CSP\.nonce\(:script\)\s*(?:\|\|\s*"")?\s*\}/ and
+      tag =~ ~r/\sstyle_nonce=\{\s*(?:PhoenixKitWeb\.)?CSP\.nonce\(:style\)\s*\}/
   end
 
   # `nonce={…}` is HEEx. In a plain string it is rendered as written, a literal attribute
@@ -149,7 +143,7 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
       for path <- Path.wildcard("lib/**/*.ex"),
           lines = path |> File.read!() |> code_lines(),
           {line, number} <- lines,
-          line =~ "nonce={PhoenixKitTemplatesEditor.Web.CSP",
+          line =~ ~r/nonce=\{(?:PhoenixKitWeb\.)?CSP\./,
           not in_heex?(lines, number),
           do: "#{path}:#{number}"
 
@@ -165,45 +159,6 @@ defmodule PhoenixKitTemplatesEditor.CSPInlineTagsTest do
     |> case do
       {opener, _} -> opener =~ ~s(~H""")
       nil -> false
-    end
-  end
-
-  # Only the helper names core's module: it is newer than the core floor, and a direct call
-  # anywhere else would not compile against the floor.
-  test "PhoenixKitWeb.CSP is called through the feature-detecting helper only" do
-    offenders =
-      for path <- Path.wildcard("lib/**/*.{ex,heex}"),
-          path != "lib/phoenix_kit_templates_editor/web/csp.ex",
-          {line, number} <- path |> File.read!() |> code_lines(),
-          not (line =~ ~r/^\s*#/),
-          line =~ @core_call or line =~ @core_on_mount,
-          do: "#{path}:#{number}"
-
-    assert offenders == [], Enum.join(offenders, "\n")
-  end
-
-  test "the core-call pattern matches what it is meant to" do
-    assert "PhoenixKitWeb.CSP.nonce(:script)" =~ @core_call
-    assert "  on_mount PhoenixKitWeb.CSP" =~ @core_on_mount
-    assert "  on_mount(PhoenixKitWeb.CSP)" =~ @core_on_mount
-    # The module's own wrapper does not match: it names core's module nowhere in a call.
-    refute "PhoenixKitTemplatesEditor.Web.CSP.nonce(:script)" =~ @core_call
-    refute "PhoenixKitTemplatesEditor.Web.CSP.nonce(:script)" =~ @core_on_mount
-    refute "on_mount PhoenixKitTemplatesEditor.Web.ScopeHook" =~ @core_on_mount
-  end
-
-  describe "PhoenixKitTemplatesEditor.Web.CSP" do
-    alias PhoenixKitTemplatesEditor.Web.CSP
-
-    # The core floor has no `PhoenixKitWeb.CSP`: no nonce, no attribute, no crash. A core
-    # that has it answers the nonce of the current page, and none outside one.
-    test "nonce/1 answers nil when no page nonce is set, on either core" do
-      assert CSP.nonce(:style) == nil
-      assert CSP.nonce(:script) == nil
-    end
-
-    test "stamp_styles/1 leaves HTML as it is without a page nonce, on any core" do
-      assert CSP.stamp_styles("<style>a{}</style>") == "<style>a{}</style>"
     end
   end
 

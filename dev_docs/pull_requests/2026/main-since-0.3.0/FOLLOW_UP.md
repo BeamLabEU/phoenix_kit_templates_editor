@@ -9,3 +9,8 @@ a name prefix. Locked by a section test for each of `layout_groups`,
 
 HexDocs source links: `docs/0` sets `source_ref: "v#{@version}"`, matching the
 `v`-prefixed tags (was the bare version, a ref that does not exist).
+
+Core floor 3.11.0 and Leaf `~> 0.14.0` (see the review's last section):
+`Web.CSP` deleted, core's `PhoenixKitWeb.CSP` called directly; a frame letter
+no longer forced into Markdown mode or warned about, Leaf 0.14 keeping its
+empty lines; old-core fallbacks removed.

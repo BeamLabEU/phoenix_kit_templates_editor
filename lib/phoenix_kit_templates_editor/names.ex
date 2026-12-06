@@ -59,9 +59,7 @@ defmodule PhoenixKitTemplatesEditor.Names do
   # (`security_url`), an application connected through the OAuth sign-in
   # (`connections_url`) — or invites a person to act for an organization
   # (`invitation_url`). A file that breaks one locks people out, or hides an
-  # intrusion from them. The passkey notices are core 3.6's, the
-  # connected-app notice core 3.7's; on an older core the names are reserved
-  # for nothing. The test checks every email of
+  # intrusion from them. The test checks every email of
   # `PhoenixKit.Email.CoreTemplates` is either here or named as not about
   # access, so a new one is decided on, not let through.
   @auth_emails ~w(register reset_password update_email magic_link magic_link_registration

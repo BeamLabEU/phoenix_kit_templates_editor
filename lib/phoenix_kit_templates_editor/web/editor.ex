@@ -23,9 +23,9 @@ defmodule PhoenixKitTemplatesEditor.Web.Editor do
 
   Under a nonce Content-Security-Policy a host that embeds the editor
   outside core's live sessions gives its own the two halves of core's CSP
-  support (core 3.10 and later), `session: {PhoenixKitWeb.CSP, :live_session,
-  []}` and `on_mount PhoenixKitWeb.CSP`, or the letter's Leaf editor gets no
-  nonce once the socket connects (`PhoenixKitTemplatesEditor.Web.CSP`).
+  support, `session: {PhoenixKitWeb.CSP, :live_session, []}` and
+  `on_mount PhoenixKitWeb.CSP`, or the letter's Leaf editor and the preview
+  get no nonce once the socket connects.
 
   Everything is read and written through `PhoenixKit.Templates.Overrides`
   on the one `root`, so the renderer's cache is reset for that root after

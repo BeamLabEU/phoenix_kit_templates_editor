@@ -12,7 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: lib/phoenix_kit_templates_editor.ex:91
-#: lib/phoenix_kit_templates_editor/web/section.ex:177
+#: lib/phoenix_kit_templates_editor/web/section.ex:178
 #, elixir-autogen, elixir-format
 msgid "Edit email templates"
 msgstr "Kirjade mallide muutmine"
@@ -29,7 +29,7 @@ msgstr "Kirjade mallid"
 msgid "Template Editor"
 msgstr "Mallide redaktor"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:224
+#: lib/phoenix_kit_templates_editor/web/section.ex:235
 #, elixir-autogen, elixir-format
 msgid "The template editor is not configured correctly."
 msgstr "Mallide redaktor on valesti seadistatud."
@@ -135,7 +135,7 @@ msgstr "Markdown → HTML"
 msgid "Messages"
 msgstr "Kirjad"
 
-#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:61
+#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:60
 #, elixir-autogen, elixir-format
 msgid "No HTML."
 msgstr "HTML-i pole."
@@ -161,7 +161,7 @@ msgstr "Mallide kausta pole seadistatud."
 msgid "No templates yet."
 msgstr "Malle veel pole."
 
-#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:65
+#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:64
 #, elixir-autogen, elixir-format
 msgid "No text."
 msgstr "Teksti pole."
@@ -218,12 +218,12 @@ msgid "Nothing to convert: Markdown is empty."
 msgstr "Pole midagi teisendada: Markdown on tühi."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3573
-#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:57
+#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:56
 #, elixir-autogen, elixir-format
 msgid "Preview"
 msgstr "Eelvaade"
 
-#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:81
+#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:80
 #, elixir-autogen, elixir-format
 msgid "Preview unavailable: %{reason}"
 msgstr "Eelvaade pole saadaval: %{reason}"
@@ -243,7 +243,7 @@ msgstr "Kirjutab Markdowni HTML-ina väljale „HTML“. Salvestub alles nupuga 
 msgid "Save"
 msgstr "Salvesta"
 
-#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:72
+#: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:71
 #, elixir-autogen, elixir-format
 msgid "Save the template to preview it."
 msgstr "Eelvaate nägemiseks salvestage mall."
@@ -425,12 +425,12 @@ msgstr "%{file} on suurem kui %{size} KiB: seda ei loeta."
 msgid "%{message} But: %{warning}"
 msgstr "%{message} Kuid: %{warning}"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:288
+#: lib/phoenix_kit_templates_editor/web/section.ex:299
 #, elixir-autogen, elixir-format
 msgid "Changed on this server and not yet committed to git:"
 msgstr "Selles serveris muudetud ja git'i veel commit'imata:"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:299
+#: lib/phoenix_kit_templates_editor/web/section.ex:310
 #, elixir-autogen, elixir-format
 msgid "Everything here is committed to git."
 msgstr "Kõik siin on git'i commit'itud."
@@ -440,17 +440,17 @@ msgstr "Kõik siin on git'i commit'itud."
 msgid "Not converted: %{part} cannot be read here."
 msgstr "Ei teisendatud: %{part} ei saa siin lugeda."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:357
+#: lib/phoenix_kit_templates_editor/web/section.ex:368
 #, elixir-autogen, elixir-format
 msgid "Show what is not committed to git"
 msgstr "Näita, mis on git'i commit'imata"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:171
+#: lib/phoenix_kit_templates_editor/web/section.ex:172
 #, elixir-autogen, elixir-format
 msgid "The template editor is switched off: the templates are shown read only."
 msgstr "Mallide redaktor on välja lülitatud: mallid on ainult vaatamiseks."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:276
+#: lib/phoenix_kit_templates_editor/web/section.ex:287
 #, elixir-autogen, elixir-format
 msgid "These templates are not offered to “Preview emails”: the templates directory is not the one the emails are read from."
 msgstr "Neid malle ei pakuta „Kirjade eelvaatesse”: mallide kaust ei ole see, kust kirju loetakse."
@@ -747,14 +747,14 @@ msgid "Read again from disk."
 msgstr "Kettalt uuesti loetud."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:2913
-#: lib/phoenix_kit_templates_editor/web/section.ex:349
+#: lib/phoenix_kit_templates_editor/web/section.ex:360
 #, elixir-autogen, elixir-format
 msgid "Read the templates again from disk: after a change by hand or a git pull."
 msgstr "Loe mallid kettalt uuesti: pärast käsitsi muutmist või git pulli."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:2917
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3398
-#: lib/phoenix_kit_templates_editor/web/section.ex:347
+#: lib/phoenix_kit_templates_editor/web/section.ex:358
 #, elixir-autogen, elixir-format
 msgid "Reload"
 msgstr "Laadi uuesti"
@@ -903,7 +903,7 @@ msgstr "Tagasi loendisse"
 msgid "Default"
 msgstr "Vaikimisi"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:175
+#: lib/phoenix_kit_templates_editor/web/section.ex:176
 #, elixir-autogen, elixir-format
 msgid "Editing needs the “%{permission}” permission: the templates are shown read only."
 msgstr "Muutmiseks on vaja õigust „%{permission}”: mallid on ainult vaatamiseks."
@@ -924,12 +924,12 @@ msgstr "Keele või malli vahetamine kustutab salvestamata muudatused."
 msgid "You do not have access to the email templates."
 msgstr "Teil pole juurdepääsu kirjade mallidele."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:339
+#: lib/phoenix_kit_templates_editor/web/section.ex:350
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Toimingud"
 
-#: lib/phoenix_kit_templates_editor/web/letter.ex:185
+#: lib/phoenix_kit_templates_editor/web/letter.ex:179
 #, elixir-autogen, elixir-format
 msgid "Body"
 msgstr "Sisu"
@@ -970,7 +970,7 @@ msgstr "Selle kirja HTML on käsitsi kirjutatud: Leaf seda ei muuda ja just seda
 msgid "Unsaved changes"
 msgstr "Salvestamata muudatused"
 
-#: lib/phoenix_kit_templates_editor/web/letter.ex:204
+#: lib/phoenix_kit_templates_editor/web/letter.ex:189
 #, elixir-autogen, elixir-format
 msgid "Write the letter here"
 msgstr "Kirjutage kiri siia"
@@ -1007,37 +1007,32 @@ msgstr "Asenda oma tekstiga"
 msgid "This email is protected and shown read only. Which emails may be replaced here is set in the application's configuration (the `overridable` key)."
 msgstr "See kiri on kaitstud ja kuvatakse ainult lugemiseks. Milliseid kirju saab siin asendada, määratakse rakenduse seadistuses (võti `overridable`)."
 
-#: lib/phoenix_kit_templates_editor/web/letter.ex:191
-#, elixir-autogen, elixir-format
-msgid "This letter leaves room for text: several blank lines in a row. The visual mode keeps only one of them; use the Markdown mode to keep them all."
-msgstr "Selles kirjas on jäetud tekstile ruumi: mitu tühja rida järjest. Visuaalrežiim säilitab neist ainult ühe; kõigi säilitamiseks kasuta Markdown-režiimi."
-
-#: lib/phoenix_kit_templates_editor/web/section.ex:256
+#: lib/phoenix_kit_templates_editor/web/section.ex:267
 #, elixir-autogen, elixir-format
 msgid "Every key is described in the package's README, under Configuration."
 msgstr "Kõik võtmed on kirjeldatud paketi README jaotises Configuration."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:189
+#: lib/phoenix_kit_templates_editor/web/section.ex:200
 #, elixir-autogen, elixir-format
 msgid "No email that PhoenixKit or its modules send can be replaced."
 msgstr "Ühtegi PhoenixKiti või selle moodulite saadetavat kirja ei saa asendada."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:187
+#: lib/phoenix_kit_templates_editor/web/section.ex:198
 #, elixir-autogen, elixir-format
 msgid "None of the site's own templates are shown."
 msgstr "Saidi enda malle ei kuvata."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:245
+#: lib/phoenix_kit_templates_editor/web/section.ex:256
 #, elixir-autogen, elixir-format
 msgid "Nothing can be edited here until the application's configuration (%{block}) says what to show:"
 msgstr "Siin ei saa midagi muuta enne, kui rakenduse seadistus (%{block}) ütleb, mida näidata:"
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:193
+#: lib/phoenix_kit_templates_editor/web/section.ex:204
 #, elixir-autogen, elixir-format
 msgid "The files cannot be changed here."
 msgstr "Faile ei saa siin muuta."
 
-#: lib/phoenix_kit_templates_editor/web/section.ex:242
+#: lib/phoenix_kit_templates_editor/web/section.ex:253
 #, elixir-autogen, elixir-format
 msgid "The template editor is not set up yet."
 msgstr "Mallide redaktor on veel seadistamata."

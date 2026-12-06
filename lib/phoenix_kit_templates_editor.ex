@@ -117,9 +117,9 @@ defmodule PhoenixKitTemplatesEditor do
         app: :phoenix_kit_templates_editor,
         file: "static/assets/phoenix_kit_templates_editor.js",
         global: "PhoenixKitTemplatesEditorHooks",
-        # Only the admin templates page mounts it: core 3.6 keeps it out
-        # of every public page's bundle and fetches it with the admin one (an
-        # older core ignores both keys). Safe behind core's stub: the hook
+        # Only the admin templates page mounts it: core keeps it out of
+        # every public page's bundle and fetches it with the admin one. Safe
+        # behind core's stub: the hook
         # takes no pushed event, and without it the button still works
         # through the server.
         scope: :admin,

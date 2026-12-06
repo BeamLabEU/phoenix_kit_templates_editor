@@ -29,18 +29,7 @@ defmodule PhoenixKitTemplatesEditor.NamesOverrideTest do
                   passkey_added passkey_removed app_connected)
 
       core = for %{name: name} <- CoreTemplates.entries(), do: name
-      # Core added the passkey notices in 3.6 and the connected-app notice
-      # in 3.7, both after the supported 3.5 floor.
-      vsn = to_string(Application.spec(:phoenix_kit, :vsn))
-
-      expected_missing =
-        cond do
-          Version.match?(vsn, "< 3.6.0") -> ~w(passkey_added passkey_removed app_connected)
-          Version.match?(vsn, "< 3.7.0") -> ~w(app_connected)
-          true -> []
-        end
-
-      assert Names.auth_emails() -- core == expected_missing
+      assert Names.auth_emails() -- core == []
     end
 
     # A new email of core is either one of them or named here on purpose:

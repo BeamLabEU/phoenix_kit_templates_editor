@@ -541,53 +541,36 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorLetterTest do
       |> LazyHTML.attribute("data-mode")
     end
 
-    test "opens in Markdown mode, so nothing in it is lost to the visual editor",
-         %{tmp_dir: root} do
+    # Leaf (0.14) keeps empty lines as part of the document: each blank line
+    # beyond the one between two paragraphs is an empty paragraph in the
+    # visual mode, written back as it was. So a frame letter needs no mode of
+    # its own and no warning.
+    test "opens in the visual mode, its room drawn as empty lines", %{tmp_dir: root} do
       seed(root)
       put(root, "order_offer", "text.et.txt", "Tere!\n\n\n\nLugupidamisega\n")
       view = mount_editor(root)
       select(view, "order_offer")
 
-      assert body_mode(view) == ["markdown"]
+      assert body_mode(view) == ["visual"]
+      assert leaf_content(view) == "Tere!\n\n\n\nLugupidamisega"
+
+      assert view |> element("#editor-body [phx-hook=Leaf]") |> render() =~
+               "<p>Tere!</p><p><br/></p><p><br/></p><p>Lugupidamisega"
+
       refute has_element?(view, "#editor-body-room-note")
     end
 
-    test "a note in the form when the writer chooses the visual mode, gone in Markdown mode again",
-         %{tmp_dir: root} do
-      seed(root)
-      put(root, "order_offer", "markdown.et.md", "Tere!\n\n\n\nLugupidamisega")
-      view = mount_editor(root)
-      select(view, "order_offer")
+    test "the mode the writer chose is kept, a frame letter's included", %{tmp_dir: root} do
+      view = letter(root)
+      put(root, "order_offer", "markdown.ru.md", "A\n\n\n\nB")
+      send_mode(view, :markdown)
+
+      tab(view, "ru")
+      assert body_mode(view) == ["markdown"]
 
       send_mode(view, :visual)
-      assert has_element?(view, "#editor-body-room-note")
-
-      send_mode(view, :markdown)
-      refute has_element?(view, "#editor-body-room-note")
-    end
-
-    test "a letter without room opens in the visual mode, and so does the next after a frame letter",
-         %{tmp_dir: root} do
-      seed(root)
-      put(root, "order_offer", "markdown.ru.md", "A\n\n\n\nB")
-      view = mount_editor(root)
-      select(view, "order_offer")
-      assert body_mode(view) == ["visual"]
-      refute has_element?(view, "#editor-body-room-note")
-
-      tab(view, "ru")
-      assert body_mode(view) == ["markdown"]
-
       tab(view, "et")
       assert body_mode(view) == ["visual"]
-    end
-
-    test "the mode the writer chose is kept for letters without room", %{tmp_dir: root} do
-      view = letter(root)
-      send_mode(view, :markdown)
-
-      tab(view, "ru")
-      assert body_mode(view) == ["markdown"]
     end
   end
 
