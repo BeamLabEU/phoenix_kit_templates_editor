@@ -49,7 +49,7 @@ defmodule PhoenixKitTemplatesEditor.Body do
   # at every use, which on a long body costs
   # more than the matching itself.
   @regexes [
-    fence: {~S"\A {0,3}(?:```|~~~)", ""},
+    fence: {~S"\A {0,3}(`{3,}|~{3,})(.*)\z", ""},
     heading: {~S"\A {0,3}\#{1,6}(?:[ \t]|\z)", ""},
     thematic: {~S"\A {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*\z", ""},
     setext: {~S"\A {0,3}=+[ \t]*\z", ""},
@@ -78,7 +78,7 @@ defmodule PhoenixKitTemplatesEditor.Body do
   @patterns [
     braces: ["{{"],
     dash: ["-"],
-    pipe: ["|"],
+    table_marker: ["|", ":"],
     address_start: ["://", "www.", "WWW.", "Www."],
     address_word: ["http", "www."]
   ]
@@ -108,7 +108,6 @@ defmodule PhoenixKitTemplatesEditor.Body do
   # one of a few: asking that first (a byte of the line) spares the regular
   # expression for every line that is plain text, a quotation or a list.
   @gates %{
-    fence: ~c"`~",
     heading: ~c"#",
     thematic: ~c"-*_",
     setext: ~c"=",
@@ -225,48 +224,115 @@ defmodule PhoenixKitTemplatesEditor.Body do
   # `fun` is given a line that is followed by a line of its paragraph, and
   # returns it as it is to be written. Lines of a fenced code block, the
   # fences, the rows of a table and lines before or after a block are not
-  # given. The state is `{fenced?, in_list?, in_table?}`.
-  defp map_breaks(lines, fun, blocks),
-    do: map_breaks(lines, {false, false, false}, fun, blocks, [])
+  # given. Classify both sides of each newline so the line immediately
+  # before a table header does not acquire a literal backslash either.
+  defp map_breaks([line | rest] = lines, fun, blocks),
+    do: map_breaks(lines, {block(line, rest, :text), false}, fun, blocks, [])
 
   defp map_breaks([line], _state, _fun, _blocks, acc), do: Enum.reverse([line | acc])
 
-  defp map_breaks([line, next | rest], {fenced?, in_list?, in_table?}, fun, blocks, acc) do
-    fence? = not word_start?(line) and is?(:fence, line)
-    code? = fenced? or fence?
+  defp map_breaks([line, next | rest], {current, in_list?}, fun, blocks, acc) do
+    following = block(next, rest, current)
     in_list? = list_state(line, in_list?)
-    in_table? = not code? and table_state(line, acc, in_table?)
 
     line =
-      if not code? and not in_table? and break_between?(line, next, blocks, in_list?),
+      if current == :text and following == :text and break_between?(line, next, blocks, in_list?),
         do: fun.(line),
         else: line
 
-    map_breaks([next | rest], {fenced? != fence?, in_list?, in_table?}, fun, blocks, [line | acc])
+    map_breaks([next | rest], {following, in_list?}, fun, blocks, [line | acc])
   end
 
-  defp map_breaks([], _state, _fun, _blocks, acc), do: Enum.reverse(acc)
+  defp block(line, rest, previous) do
+    {depth, text} = quote_context(line, 0)
+    classify(text, depth, rest, previous)
+  end
 
-  # Inside a table from its delimiter row (`--- | ---` under a header row) to
-  # the next blank line or the start of another block: a row there need not
-  # start with `|` (`c | d`), and a break after it would be a backslash in its
-  # last cell. A table in a quotation is told the same way, by what follows
-  # the `>` marks. `acc` holds the lines before `line`, the last one first.
-  defp table_state(line, acc, in_table?) do
-    line = unquote_up_to(line, 3)
+  # A fence can contain another kind of fence, a shorter run of the same
+  # marker, or a code sample starting with >. Leaving its quotation ends it.
+  defp classify(text, depth, _rest, {:fence, level, marker} = open) when depth >= level do
+    case fence(text) do
+      {run, tail} when depth == level ->
+        if String.starts_with?(run, marker) and blank?(tail), do: :closing_fence, else: open
 
-    cond do
-      blank?(line) -> false
-      in_table? -> plain?(line) or is?(:table_row, line) or delimiter_row?(line)
-      true -> delimiter_row?(line) and header_row?(acc)
+      _other ->
+        open
     end
   end
 
-  # A delimiter row of a table has a `|`: `---` alone is a rule or a heading's underline.
-  defp delimiter_row?(line), do: is?(:table_delimiter, line) and has?(line, :pipe)
+  defp classify(text, depth, rest, previous) do
+    cond do
+      marker = opening_fence(text) -> {:fence, depth, marker}
+      previous == {:table, depth} and table_row?(text) -> previous
+      table_start?(text, depth, rest) -> {:table, depth}
+      true -> :text
+    end
+  end
 
-  defp header_row?([previous | _before]), do: has?(previous, :pipe)
-  defp header_row?([]), do: false
+  # A backtick in the info string makes this inline code instead.
+  defp opening_fence(text) do
+    case fence(text) do
+      {"`" <> _ = marker, tail} -> unless String.contains?(tail, "`"), do: marker
+      {marker, _tail} -> marker
+      nil -> nil
+    end
+  end
+
+  defp fence(text) do
+    if first_char(text) in [?`, ?~] do
+      case Regex.run(rx(:fence), text) do
+        [_whole, run, tail] -> {run, tail}
+        nil -> nil
+      end
+    end
+  end
+
+  # A delimiter must match the header's column count. A single column
+  # needs no pipe in the header, and an alignment colon in the delimiter
+  # is enough to distinguish it from a heading underline.
+  defp table_start?(text, depth, [next | _rest]) do
+    {level, delimiter} = quote_context(next, 0)
+
+    level == depth and is?(:table_delimiter, delimiter) and has?(delimiter, :table_marker) and
+      not is?(:list_item, delimiter) and header_matches?(text, delimiter)
+  end
+
+  defp table_start?(_text, _depth, []), do: false
+
+  defp header_matches?(text, delimiter) do
+    # A table can be the first block in a list item.
+    header = Regex.replace(rx(:list_item), text, "")
+
+    not blank?(header) and not is?(:heading, header) and not is?(:thematic, header) and
+      columns(header) == columns(delimiter)
+  end
+
+  # A row needs no pipes. A heading underline within a table is cell text.
+  defp table_row?(text) do
+    not blank?(text) and String.trim(text) != "|" and
+      not Enum.any?([:heading, :thematic, :html_block, :list_item], &is?(&1, text))
+  end
+
+  # Ignore optional outer pipes and escaped pipes inside cells.
+  defp columns(row) do
+    row
+    |> trim_leading_blanks()
+    |> trim_trailing_blanks()
+    |> String.replace_prefix("|", "")
+    |> columns(1)
+  end
+
+  defp columns("", count), do: count
+  defp columns("|", count), do: count
+  defp columns(<<"\\", _, rest::binary>>, count), do: columns(rest, count)
+  defp columns(<<"|", rest::binary>>, count), do: columns(rest, count + 1)
+  defp columns(<<_, rest::binary>>, count), do: columns(rest, count)
+
+  defp quote_context(line, depth) do
+    if is?(:quote, line),
+      do: quote_context(unquote_line(line), depth + 1),
+      else: {depth, line}
+  end
 
   # Inside a list item from its marker to the next blank line: a line indented
   # four or more spaces there continues the item (or is a nested item), it is not code.
@@ -377,7 +443,6 @@ defmodule PhoenixKitTemplatesEditor.Body do
     not blank?(line) and
       not Enum.any?(
         [
-          :fence,
           :heading,
           :thematic,
           :setext,

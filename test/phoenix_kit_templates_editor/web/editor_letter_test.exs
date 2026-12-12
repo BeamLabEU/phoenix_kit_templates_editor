@@ -284,6 +284,20 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorLetterTest do
                {:ok, "Signature\\\nline two\\\nline three\n\n- a\n- b"}
     end
 
+    test "a table and the following quotation survive save and reopen", %{tmp_dir: root} do
+      view = letter(root)
+      body = "Prices\nItem | Cost\n--- | ---\nTea | 2\nCoffee | 3\n> Thank you\n> The team"
+      edit_body(view, body)
+      save(view, %{})
+
+      assert read(root, "markdown.et.md") == {:ok, String.replace(body, "you\n", "you\\\n")}
+
+      assert read(root, "text.et.txt") ==
+               {:ok, "Prices\n\nItem | Cost\nTea | 2\nCoffee | 3\n\n> Thank you\n> The team\n"}
+
+      assert leaf_content(view) == body
+    end
+
     test "the saved letter is rendered with its lines kept", %{tmp_dir: root} do
       seed(root)
       view = mount_editor(root, %{preview: :render})

@@ -23,17 +23,24 @@
 - **Leaf 0.15's own changes come with it**: the mode buttons and fullscreen
   are in the editor's "⋮" menu, beside a reading mode, a typewriter mode and
   a text width. The modes are still visual and Markdown.
+- This repository's lockfile now uses Mint 1.12.0, which fixes six security
+  advisories. Hosts with an older Mint in their own lockfile should run
+  `mix deps.update mint` and `mix hex.audit` in the host project.
 
 ### Fixed
 
 - **A table whose rows do not start with `|` keeps its last column clean.**
   A save put a line break (a trailing `\`) after such a row when another
   followed (`c | d` above `e | f`), and the email and its text version showed
-  the backslash at the end of the row's last cell. `Body` now follows a table
-  from its delimiter row to the next blank line or block, also inside a
-  quotation, and writes no break in it. A file saved that way before still
-  holds the backslashes: the editor now shows them where the email does, to
-  be deleted once.
+  the backslash at the end of the row's last cell. The editor now recognizes
+  the table from its header, including single-column tables and tables in
+  quotations. It keeps backslashes out of the paragraph immediately before
+  a table and preserves line breaks when a quotation starts or ends after
+  the table. Any stray backslashes from an earlier save still need to be
+  deleted once.
+- **Fenced code keeps its line breaks.** Saving a code block inside a
+  quotation or one containing a shorter fence or a different fence marker
+  no longer adds backslashes to the code.
 
 ## 0.3.1 - 2026-12-06
 

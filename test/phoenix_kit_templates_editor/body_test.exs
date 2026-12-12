@@ -200,15 +200,46 @@ defmodule PhoenixKitTemplatesEditor.BodyTest do
     test "the rows of a table get no break, with or without the outer pipes" do
       for text <- [
             "a | b\n--- | ---\nc | d\ne | f",
+            "Heading\n|---|\nOne\nTwo",
+            "Heading\n:---:\nOne\nTwo",
+            "a \\| b | c\n--- | ---\nd | e\nf | g",
+            "a | b\n--- | ---\n===\nc | d\ne | f",
             "a | b\n:-- | --:\nc | d\ne | f\ng | h\n\nBye",
             "| a | b |\n| - | - |\nc | d\ne | f",
             "a | b\n--- | ---\nc | d\nno pipe here\ne | f",
             "> a | b\n> --- | ---\n> c | d\n> e | f",
+            "- | a | b |\n  | --- | --- |\n  c | d\n  e | f",
             "- item\n\n  a | b\n  --- | ---\n  c | d\n  e | f"
           ] do
         assert Body.from_editor(text) == text
         assert Body.to_editor(text) == text
+        html = Markdown.to_html(Body.from_editor(text), %{})
+        assert html =~ "<table"
+        refute html =~ "\\"
+        refute Markdown.to_text(Body.from_editor(text), %{}) =~ "\\"
+      end
+    end
+
+    test "a paragraph immediately before a table ends without a literal backslash" do
+      for prefix <- ["", "> "] do
+        text =
+          Enum.map_join(["Prices", "Item | Cost", "--- | ---", "Tea | 2"], "\n", &(prefix <> &1))
+
+        assert Body.from_editor(text) == text
         refute Markdown.to_html(Body.from_editor(text), %{}) =~ "\\"
+      end
+    end
+
+    test "a change of quotation depth ends the table" do
+      for {table, paragraph} <- [
+            {"a | b\n--- | ---\nc | d", "> One\n> Two"},
+            {"> a | b\n> --- | ---\n> c | d", "One\nTwo"}
+          ] do
+        text = table <> "\n" <> paragraph
+        stored = Body.from_editor(text)
+        assert stored == String.replace(text, "One\n", "One\\\n")
+        assert Body.to_editor(stored) == text
+        assert Markdown.to_html(stored, %{}) =~ ~r/<br\s*\/?>\s*Two/
       end
     end
 
@@ -224,6 +255,9 @@ defmodule PhoenixKitTemplatesEditor.BodyTest do
 
       assert Body.from_editor("a | b\n--- | ---\nc | d\n---\nOne\nTwo") ==
                "a | b\n--- | ---\nc | d\n---\nOne\\\nTwo"
+
+      assert Body.from_editor("a | b\n--- | ---\nc | d\n|\nOne\nTwo") ==
+               "a | b\n--- | ---\nc | d\n|\nOne\\\nTwo"
     end
 
     test "lines with a pipe that are no table keep their breaks" do
@@ -232,6 +266,12 @@ defmodule PhoenixKitTemplatesEditor.BodyTest do
       assert Body.from_editor("a | b\n---\nOne\nTwo") == "a | b\n---\nOne\\\nTwo"
       assert Body.from_editor("--- | ---\nOne\nTwo") == "--- | ---\nOne\\\nTwo"
       assert Body.from_editor("One\n\n--- | ---\nTwo\nThree") == "One\n\n--- | ---\nTwo\\\nThree"
+
+      for header <- ["a | b | c", "a \\| b", "a |"] do
+        text = header <> "\n--- | ---\nOne\nTwo"
+        refute Markdown.to_html(text, %{}) =~ "<table"
+        assert Body.from_editor(text) == header <> "\n--- | ---\nOne\\\nTwo"
+      end
     end
 
     test "lines of one quotation get a break, and a line of an address or a link is a line" do
@@ -279,6 +319,24 @@ defmodule PhoenixKitTemplatesEditor.BodyTest do
       text = "Before\n\n```\none\ntwo\n```\nafter\nmore"
       assert Body.from_editor(text) == "Before\n\n```\none\ntwo\n```\nafter\\\nmore"
       assert Body.to_editor(Body.from_editor(text)) == text
+    end
+
+    test "quoted code and examples containing shorter or different fences stay literal" do
+      for block <- [
+            "> ```\n> one\n> two\n> ```",
+            "````markdown\n```\none\ntwo\n```\n````",
+            "~~~\n```\none\ntwo\n```\n~~~",
+            "```\n```elixir\none\ntwo\n```"
+          ] do
+        text = block <> "\nNext\nLine"
+        assert Body.from_editor(text) == block <> "\nNext\\\nLine"
+        assert Body.to_editor(Body.from_editor(text)) == text
+      end
+    end
+
+    test "inline code at the start of a line does not open a fence" do
+      assert Body.from_editor("Before\n```inline```\nOne\nTwo") ==
+               "Before\\\n```inline```\\\nOne\\\nTwo"
     end
 
     test "a line continued in a list item" do
