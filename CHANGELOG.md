@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.3.2 - 2026-12-12
+
+### Changed
+
+- **Requires `phoenix_kit` 3.12.0 or later** (`>= 3.12.0 and < 4.0.0`; was
+  3.11.0) **and `leaf` `~> 0.15`** (0.15.0 through later 0.x releases; was
+  `~> 0.14.0`). Core 3.12 requires Leaf 0.15, which 0.3.1 does not admit, so
+  0.3.1 cannot be installed alongside core 3.12; this release can. A host on
+  core 3.11 stays on 0.3.1. The Leaf requirement now has two segments, like
+  core's own: a later Leaf 0.x reaches a host through `mix deps.update leaf`,
+  without a release of this module.
+- **A letter's body has Leaf's slash menu and its controls on tables** (on by
+  default in Leaf 0.15): `/` at the start of a line opens a menu of blocks
+  and formats, and a table's cells have a menu to insert, move, align and
+  delete rows and columns. The menu offers more than the toolbar, and more
+  than an email carries: headings, tables, quotations, code blocks, rules and
+  images are drawn in the email; task lists, callouts, toggles, superscript,
+  subscript and spoilers are not. The preview shows what the email makes of
+  each. *Video* is not offered (`Web.Letter.denied/0`): Leaf writes one as a
+  `<video>` tag, which the email's renderer drops.
+- **Leaf 0.15's own changes come with it**: the mode buttons and fullscreen
+  are in the editor's "⋮" menu, beside a reading mode, a typewriter mode and
+  a text width. The modes are still visual and Markdown.
+
+### Fixed
+
+- **A table whose rows do not start with `|` keeps its last column clean.**
+  A save put a line break (a trailing `\`) after such a row when another
+  followed (`c | d` above `e | f`), and the email and its text version showed
+  the backslash at the end of the row's last cell. `Body` now follows a table
+  from its delimiter row to the next blank line or block, also inside a
+  quotation, and writes no break in it. A file saved that way before still
+  holds the backslashes: the editor now shows them where the email does, to
+  be deleted once.
+
 ## 0.3.1 - 2026-12-06
 
 ### Changed
