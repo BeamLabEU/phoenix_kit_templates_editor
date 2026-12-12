@@ -197,6 +197,43 @@ defmodule PhoenixKitTemplatesEditor.BodyTest do
       end
     end
 
+    test "the rows of a table get no break, with or without the outer pipes" do
+      for text <- [
+            "a | b\n--- | ---\nc | d\ne | f",
+            "a | b\n:-- | --:\nc | d\ne | f\ng | h\n\nBye",
+            "| a | b |\n| - | - |\nc | d\ne | f",
+            "a | b\n--- | ---\nc | d\nno pipe here\ne | f",
+            "> a | b\n> --- | ---\n> c | d\n> e | f",
+            "- item\n\n  a | b\n  --- | ---\n  c | d\n  e | f"
+          ] do
+        assert Body.from_editor(text) == text
+        assert Body.to_editor(text) == text
+        refute Markdown.to_html(Body.from_editor(text), %{}) =~ "\\"
+      end
+    end
+
+    test "a table ends at a blank line or at another block: the lines after get their breaks" do
+      assert Body.from_editor("a | b\n--- | ---\nc | d\n\nOne\nTwo") ==
+               "a | b\n--- | ---\nc | d\n\nOne\\\nTwo"
+
+      assert Body.from_editor("a | b\n--- | ---\nc | d\n# Title\nOne\nTwo") ==
+               "a | b\n--- | ---\nc | d\n# Title\nOne\\\nTwo"
+
+      assert Body.from_editor("a | b\n--- | ---\nc | d\n```\nx | y\n```\nOne\nTwo") ==
+               "a | b\n--- | ---\nc | d\n```\nx | y\n```\nOne\\\nTwo"
+
+      assert Body.from_editor("a | b\n--- | ---\nc | d\n---\nOne\nTwo") ==
+               "a | b\n--- | ---\nc | d\n---\nOne\\\nTwo"
+    end
+
+    test "lines with a pipe that are no table keep their breaks" do
+      # No delimiter row, a rule under a line with a pipe, a delimiter row under nothing.
+      assert Body.from_editor("a | b\nc | d\ne | f") == "a | b\\\nc | d\\\ne | f"
+      assert Body.from_editor("a | b\n---\nOne\nTwo") == "a | b\n---\nOne\\\nTwo"
+      assert Body.from_editor("--- | ---\nOne\nTwo") == "--- | ---\nOne\\\nTwo"
+      assert Body.from_editor("One\n\n--- | ---\nTwo\nThree") == "One\n\n--- | ---\nTwo\\\nThree"
+    end
+
     test "lines of one quotation get a break, and a line of an address or a link is a line" do
       assert Body.from_editor("> a\n> b\n> - c\n> d") == "> a\\\n> b\n> - c\\\n> d"
       assert Body.to_editor("> a\\\n> b") == "> a\n> b"

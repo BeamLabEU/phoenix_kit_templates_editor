@@ -87,12 +87,13 @@ defmodule PhoenixKitTemplatesEditor.MixProject do
     [
       # PhoenixKit provides the Module behaviour, Settings and the Settings
       # menu this module adds a page to.
-      # Floor 3.11.0: `PhoenixKitWeb.CSP` with `stamp_styles/2` (the page's
-      # nonces for Leaf and the preview's `srcdoc`) and Leaf 0.14. Ceiling
-      # open through every core 3.x. Compound form, never a three-segment
-      # `~>`, which would pin a single core minor (see
-      # test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.11.0 and < 4.0.0"),
+      # Floor 3.12.0: the first core that requires Leaf 0.15, the one this
+      # module's editor is written for (below). `PhoenixKitWeb.CSP` with
+      # `stamp_styles/2` (the page's nonces for Leaf and the preview's
+      # `srcdoc`) is there since 3.11. Ceiling open through every core 3.x.
+      # Compound form, never a three-segment `~>`, which would pin a single
+      # core minor (see test/core_pin_conformance_test.exs).
+      pk_dep(:phoenix_kit, ">= 3.12.0 and < 4.0.0"),
 
       # mdex_native (pulled in transitively through phoenix_kit's mdex dep)
       # builds from source when MDEX_NATIVE_BUILD=1 is set in the
@@ -107,15 +108,11 @@ defmodule PhoenixKitTemplatesEditor.MixProject do
       # directly.
       pk_dep(:phoenix_kit_templates, "~> 0.2.5"),
 
-      # The editor of a letter's body (Web.Letter): `notify:` (0.11), both CSP
-      # nonces (`style_nonce`, 0.13.5), and empty lines kept as part of the
-      # document (0.14), which is how its visual mode holds the room a frame
-      # letter leaves. Core 3.11 requires `~> 0.14`; one minor here, as Leaf
-      # changes what it writes between minors. Core loads Leaf's browser half
-      # itself, through its lazy `Leaf` hook in `window.PhoenixKitHooks`; only
-      # a host without it imports `leaf.js` (README, «The letter's body:
-      # Leaf»).
-      {:leaf, "~> 0.14.0"},
+      # Match core's two-segment Leaf requirement so a later 0.x minor
+      # can be installed without a new release of the template editor.
+      # Core loads `leaf.js` through the lazy `Leaf` hook in
+      # `window.PhoenixKitHooks`. See README for hosts without this hook.
+      {:leaf, "~> 0.15"},
 
       # LiveView is needed for the settings section.
       {:phoenix_live_view, "~> 1.1"},

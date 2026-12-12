@@ -38,8 +38,17 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
   inline code and emoji, all of which the letter's renderer draws. A letter
   opens in the mode the writer chose last.
 
+  Leaf's slash menu (`/` at the start of a line) and its controls on tables
+  stay on, as Leaf has them by default. The menu offers more than the toolbar:
+  headings, tables, quotations, code blocks, rules and images, which the
+  renderer draws, and task lists, callouts, toggles, superscript and the
+  like, which it does not (`PhoenixKit.Email.Markdown` renders plain
+  Markdown with tables and strike-through, and no HTML written in it) — the
+  preview shows what a letter makes of each. A video is denied (`denied/0`):
+  Leaf writes one as a `<video>` tag, which no letter can carry.
+
   A frame letter's room — several blank lines in a row, where a writer types
-  in (`Body.room?/1`) — is kept by both modes: Leaf (0.14) draws each blank
+  in (`Body.room?/1`) — is kept by both modes: Leaf draws each blank
   line beyond the one between two paragraphs as an empty line and writes it
   back as it was.
   """
@@ -163,9 +172,18 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
   defp put_change(socket, body, markdown, _dirty),
     do: Phoenix.Component.assign(socket, body: %{body | dirty?: true, markdown: markdown})
 
-  @doc "Leaf's own modes the writer may use."
+  @doc "Leaf's own modes the writer may not use."
   @spec denied_modes() :: [atom()]
   def denied_modes, do: [:html_mode, :hybrid_mode]
+
+  @doc """
+  What Leaf is told to leave out (its `deny`): the modes of `denied_modes/0`
+  and the video, which Leaf writes as a `<video>` tag the letter's renderer
+  drops. It takes the offer away (the slash menu's «Video»); a tag typed in
+  the Markdown mode is left as written.
+  """
+  @spec denied() :: [atom()]
+  def denied, do: [:video | denied_modes()]
 
   attr(:id, :string, required: true)
   attr(:body, :map, required: true)
@@ -183,7 +201,7 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
         content={@body.content}
         mode={@mode}
         preset={:simple}
-        deny={denied_modes()}
+        deny={denied()}
         notify={@notify}
         emit_events={true}
         placeholder={gettext("Write the letter here")}

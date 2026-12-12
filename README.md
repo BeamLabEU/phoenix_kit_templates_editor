@@ -26,7 +26,7 @@ templates, replaces none of PhoenixKit's emails and writes no file. It says so,
 naming the keys to set (`name_prefixes`, `overridable`, `editable`); see
 [Configuration](#configuration).
 
-Requires `phoenix_kit` 3.11.0 or later (below 4.0).
+Requires `phoenix_kit` 3.12.0 or later (below 4.0).
 
 ### No hook for the scope
 
@@ -64,9 +64,17 @@ HTML file keeps that file in a code field with a note. Headers, footers and
 layouts keep their code fields. *Text version* in the template's actions shows
 the derived text, read only.
 
-The module depends on `leaf` (`~> 0.14.0`, as core 3.11 does). Leaf is a
-LiveComponent with a JavaScript hook, and PhoenixKit already takes care of it:
-it registers a lazy `Leaf` hook in `window.PhoenixKitHooks`
+The editor requires Leaf `~> 0.15` (0.15.0 through later 0.x releases).
+Leaf's slash menu (`/` at the start of a line) and its controls on tables are
+on, as Leaf has them by default. The menu offers more than the toolbar, and
+more than an email carries: headings, tables, quotations, code blocks, rules
+and images are drawn in the email; task lists, callouts, toggles,
+superscript, subscript and spoilers are not (they come out as typed or
+without their markup; a subscript, struck through). *Video* is not offered:
+no email carries one. The preview shows what the email makes of each.
+
+Leaf is a LiveComponent with a JavaScript hook. PhoenixKit registers a
+lazy `Leaf` hook in `window.PhoenixKitHooks`
 that loads the installed copy of Leaf's `leaf.js` (copied to
 `priv/static/assets/vendor/lib/` by PhoenixKit's own asset step) the first time
 an editor mounts, so a page without one — a public page included — downloads

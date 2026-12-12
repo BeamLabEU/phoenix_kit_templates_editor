@@ -92,7 +92,7 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorLetterTest do
       refute has_element?(view, "#editor-html-note")
     end
 
-    test "Leaf's modes are visual and Markdown: hybrid and HTML are denied", %{tmp_dir: root} do
+    test "Leaf's modes are visual and Markdown: no hybrid, HTML or video", %{tmp_dir: root} do
       view = letter(root)
       html = view |> element("#editor-body") |> render() |> LazyHTML.from_fragment()
 
@@ -100,11 +100,15 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorLetterTest do
                "visual"
              ]
 
+      # A video too: Leaf writes it as a `<video>` tag, which a letter drops.
       for {flag, value} <- [
             html_mode: "true",
             hybrid_mode: "true",
             visual_mode: "false",
-            markdown_mode: "false"
+            markdown_mode: "false",
+            video: "true",
+            images: "false",
+            links: "false"
           ] do
         attribute = "data-deny-#{String.replace(to_string(flag), "_", "-")}"
         assert LazyHTML.attribute(LazyHTML.query(html, "[phx-hook=Leaf]"), attribute) == [value]
@@ -541,7 +545,7 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorLetterTest do
       |> LazyHTML.attribute("data-mode")
     end
 
-    # Leaf (0.14) keeps empty lines as part of the document: each blank line
+    # Leaf keeps empty lines as part of the document: each blank line
     # beyond the one between two paragraphs is an empty paragraph in the
     # visual mode, written back as it was. So a frame letter needs no mode of
     # its own and no warning.
@@ -1132,7 +1136,7 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorLetterTest do
   end
 
   describe "the toolbar" do
-    test "is Leaf's compact one: no headings, tables, callouts or code blocks",
+    test "uses the compact preset and keeps the slash menu and table controls",
          %{tmp_dir: root} do
       view = letter(root)
       html = view |> element("#editor-body") |> render() |> LazyHTML.from_fragment()
@@ -1145,6 +1149,10 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorLetterTest do
 
       assert presets == ["simple"]
 
+      # Leaf 0.15 enables these outside the toolbar even with the simple preset.
+      assert has_element?(view, "#editor-body [data-leaf-slash-menu=true]")
+      assert has_element?(view, "#editor-body [data-leaf-table-controls=true]")
+
       actions =
         html
         |> LazyHTML.query("button[data-toolbar-action]")
@@ -1154,7 +1162,7 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorLetterTest do
       # Leaf's phone toolbar keeps one «Heading» in its «More formatting» menu
       # whatever the preset; nothing else a letter cannot carry is there.
       assert Enum.uniq(actions) ==
-               ~w(bold bulletList code emoji heading2 italic link orderedList redo removeFormat strike undo)
+               ~w(bold bulletList code emoji heading2 italic link orderedList readingMode redo removeFormat strike undo)
 
       refute has_element?(view, "#editor-body [data-heading-dropdown]")
       refute has_element?(view, "#editor-body [data-table-dropdown]")

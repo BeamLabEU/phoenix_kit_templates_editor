@@ -15,7 +15,8 @@ defmodule PhoenixKitTemplatesEditor.Body do
       address, which the renderer's autolink would take a backslash into),
       between two lines of one paragraph only — never before a
       list item, a heading, a quote, a table row, a rule or a code fence, where
-      a break is no break.
+      a break is no break, and never inside a table, whose rows need not
+      start with `|`.
     * **Placeholders.** Leaf's visual mode percent-encodes `{{url}}` in a
       link or image target (`%7B%7Burl%7D%7D`) and, since 0.10, writes typed
       text back with Markdown escapes (`{{_x}}` as `{{\\_x}}`).
@@ -77,6 +78,7 @@ defmodule PhoenixKitTemplatesEditor.Body do
   @patterns [
     braces: ["{{"],
     dash: ["-"],
+    pipe: ["|"],
     address_start: ["://", "www.", "WWW.", "Www."],
     address_word: ["http", "www."]
   ]
@@ -222,25 +224,49 @@ defmodule PhoenixKitTemplatesEditor.Body do
 
   # `fun` is given a line that is followed by a line of its paragraph, and
   # returns it as it is to be written. Lines of a fenced code block, the
-  # fences, and lines before or after a block are not given.
-  defp map_breaks(lines, fun, blocks), do: map_breaks(lines, false, false, fun, blocks, [])
+  # fences, the rows of a table and lines before or after a block are not
+  # given. The state is `{fenced?, in_list?, in_table?}`.
+  defp map_breaks(lines, fun, blocks),
+    do: map_breaks(lines, {false, false, false}, fun, blocks, [])
 
-  defp map_breaks([line], _fenced?, _in_list?, _fun, _blocks, acc),
-    do: Enum.reverse([line | acc])
+  defp map_breaks([line], _state, _fun, _blocks, acc), do: Enum.reverse([line | acc])
 
-  defp map_breaks([line, next | rest], fenced?, in_list?, fun, blocks, acc) do
+  defp map_breaks([line, next | rest], {fenced?, in_list?, in_table?}, fun, blocks, acc) do
     fence? = not word_start?(line) and is?(:fence, line)
+    code? = fenced? or fence?
     in_list? = list_state(line, in_list?)
+    in_table? = not code? and table_state(line, acc, in_table?)
 
     line =
-      if not fenced? and not fence? and break_between?(line, next, blocks, in_list?),
+      if not code? and not in_table? and break_between?(line, next, blocks, in_list?),
         do: fun.(line),
         else: line
 
-    map_breaks([next | rest], fenced? != fence?, in_list?, fun, blocks, [line | acc])
+    map_breaks([next | rest], {fenced? != fence?, in_list?, in_table?}, fun, blocks, [line | acc])
   end
 
-  defp map_breaks([], _fenced?, _in_list?, _fun, _blocks, acc), do: Enum.reverse(acc)
+  defp map_breaks([], _state, _fun, _blocks, acc), do: Enum.reverse(acc)
+
+  # Inside a table from its delimiter row (`--- | ---` under a header row) to
+  # the next blank line or the start of another block: a row there need not
+  # start with `|` (`c | d`), and a break after it would be a backslash in its
+  # last cell. A table in a quotation is told the same way, by what follows
+  # the `>` marks. `acc` holds the lines before `line`, the last one first.
+  defp table_state(line, acc, in_table?) do
+    line = unquote_up_to(line, 3)
+
+    cond do
+      blank?(line) -> false
+      in_table? -> plain?(line) or is?(:table_row, line) or delimiter_row?(line)
+      true -> delimiter_row?(line) and header_row?(acc)
+    end
+  end
+
+  # A delimiter row of a table has a `|`: `---` alone is a rule or a heading's underline.
+  defp delimiter_row?(line), do: is?(:table_delimiter, line) and has?(line, :pipe)
+
+  defp header_row?([previous | _before]), do: has?(previous, :pipe)
+  defp header_row?([]), do: false
 
   # Inside a list item from its marker to the next blank line: a line indented
   # four or more spaces there continues the item (or is a nested item), it is not code.
