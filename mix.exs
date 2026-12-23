@@ -87,13 +87,14 @@ defmodule PhoenixKitTemplatesEditor.MixProject do
     [
       # PhoenixKit provides the Module behaviour, Settings and the Settings
       # menu this module adds a page to.
-      # Floor 3.12.0: the first core that requires Leaf 0.15, the one this
-      # module's editor is written for (below). `PhoenixKitWeb.CSP` with
+      # Floor 3.13.0, the core this module is built and tested against. Core
+      # requires Leaf 0.15, the one this module's editor is written for
+      # (below), since 3.12. `PhoenixKitWeb.CSP` with
       # `stamp_styles/2` (the page's nonces for Leaf and the preview's
       # `srcdoc`) is there since 3.11. Ceiling open through every core 3.x.
       # Compound form, never a three-segment `~>`, which would pin a single
       # core minor (see test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.12.0 and < 4.0.0"),
+      pk_dep(:phoenix_kit, ">= 3.13.0 and < 4.0.0"),
 
       # mdex_native (pulled in transitively through phoenix_kit's mdex dep)
       # builds from source when MDEX_NATIVE_BUILD=1 is set in the

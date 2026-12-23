@@ -6,7 +6,7 @@ Guidance for AI agents working on `phoenix_kit_templates_editor`.
 
 A PhoenixKit module that edits the host's email template files — the `phoenix_kit_templates` overrides core renders its emails from — on its own page, Settings › Email templates (`/admin/settings/email-templates`). The host keeps its templates (one directory of files) and a `config :phoenix_kit_templates_editor` block; the tool lives here, so another project gets the same page by adding the dependency and the config. The page is `Web.SettingsLive`; it hosts `Web.Section` (a `Phoenix.LiveComponent`: the config check, the read-only notice, the uncommitted-files list) and the editor. No introduction, hints or README notes on the page; the one piece of setup text is the notice `Web.Section` shows while the config names nothing to edit (`name_prefixes`, `overridable` and `layout_groups` empty, `shared_layout_editable` off — a host with no config yet): it lists `name_prefixes` and `overridable`, and `editable` while that is off, and goes once any of the four is set.
 
-- **Depends on:** `phoenix_kit` `>= 3.12.0 and < 4.0.0` (Hex; floor 3.12.0 — the first core that requires Leaf 0.15; `PhoenixKitWeb.CSP` with `stamp_styles/2` is there since 3.11 — ceiling open through every core 3.x), `phoenix_kit_templates` `~> 0.2.5` (hard: the file API, first in 0.2.3; `Substitution.split/1`, 0.2.5 — the placeholders are never parsed by a copy of the library's regex), `phoenix_live_view` `~> 1.1`, `gettext` `~> 1.0`, `leaf` `~> 0.15` (the body's editor, open through later 0.x minors like core. Keep the slash menu and table controls enabled and check Markdown round trips on updates. `Body` relies on Leaf preserving empty lines. Its JavaScript is loaded by core's lazy `Leaf` hook in `window.PhoenixKitHooks`). No sibling `phoenix_kit_*` module deps.
+- **Depends on:** `phoenix_kit` `>= 3.13.0 and < 4.0.0` (Hex; floor 3.13.0 — the core this module is built and tested against; it requires Leaf 0.15, as core does since 3.12; `PhoenixKitWeb.CSP` with `stamp_styles/2` is there since 3.11 — ceiling open through every core 3.x), `phoenix_kit_templates` `~> 0.2.5` (hard: the file API, first in 0.2.3; `Substitution.split/1`, 0.2.5 — the placeholders are never parsed by a copy of the library's regex), `phoenix_live_view` `~> 1.1`, `gettext` `~> 1.0`, `leaf` `~> 0.15` (the body's editor, open through later 0.x minors like core. Keep the slash menu and table controls enabled and check Markdown round trips on updates. `Body` relies on Leaf preserving empty lines. Its JavaScript is loaded by core's lazy `Leaf` hook in `window.PhoenixKitHooks`). No sibling `phoenix_kit_*` module deps.
 - **Consumed by:** host apps only.
 - **Admin surface:** one Settings tab (`settings_tabs/0`, id `:admin_settings_templates_editor`, path `email-templates`, `live_view: {Web.SettingsLive, :index}`; core generates the route) and a card on Admin › Modules. `email_settings_sections/0` is `[]`: core's email settings page has no link-only entry, only embedded sections.
 - **Display name** "Template Editor" (`module_name/0` and the permission label; singular, Title Case like the sibling modules). The page it adds is "Email templates".
@@ -70,7 +70,7 @@ Repo-local aliases:
 - **Gettext** is the module's own backend, `PhoenixKitTemplatesEditor.Gettext` (`priv/gettext`: en, et, ru). Components `use PhoenixKitWeb, :live_component` and then `use Gettext, backend: PhoenixKitTemplatesEditor.Gettext`, which rebinds the macros. Labels core translates itself (`permission_metadata/0`) are raw msgids marked with `gettext_noop/1` so `mix gettext.extract` sees them. The module never sets the locale; core does for its LiveViews.
 - **Locales are base codes** (`et`, not `et-EE`). PhoenixKit's languages are dialects; `Config` reduces them with `DialectMapper.extract_base/1`, and the template lookup falls back from a dialect to its base anyway.
 - **`css_sources/0` returns `[:phoenix_kit_templates_editor]`** — the host's Tailwind finds the module's classes through core's `:phoenix_kit_css_sources` compiler, no hand-written `@source`.
-- **Keep the core pin in the compound form** (`>= 3.12.0 and < 4.0.0`). `test/core_pin_conformance_test.exs` fails the build on a narrowed pin and on a committed `path:` dep.
+- **Keep the core pin in the compound form** (`>= 3.13.0 and < 4.0.0`). `test/core_pin_conformance_test.exs` fails the build on a narrowed pin and on a committed `path:` dep.
 
 ### Landmines
 
@@ -92,7 +92,7 @@ the same for `style-src`). Under such a policy:
   the frame inherits the page's policy. Core stamps `<style>` tags only, not
   `style` attributes, and returns the HTML as it is without a page nonce. The
   nonce is never in an e-mail body, a file or an assign.
-- **Core's `PhoenixKitWeb.CSP` is called directly** (the floor, 3.12, has
+- **Core's `PhoenixKitWeb.CSP` is called directly** (the floor, 3.13, has
   `nonce/1` and `stamp_styles/2`); no feature detection.
 - **The nonces reach the editor through the connected process**: core's admin
   live session (and `use PhoenixKitWeb, :live_view`) restores them. A letter is

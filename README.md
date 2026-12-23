@@ -26,7 +26,7 @@ templates, replaces none of PhoenixKit's emails and writes no file. It says so,
 naming the keys to set (`name_prefixes`, `overridable`, `editable`); see
 [Configuration](#configuration).
 
-Requires `phoenix_kit` 3.12.0 or later (below 4.0).
+Requires `phoenix_kit` 3.13.0 or later (below 4.0).
 
 ### No hook for the scope
 
