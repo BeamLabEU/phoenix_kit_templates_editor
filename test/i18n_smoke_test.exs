@@ -12,7 +12,8 @@ defmodule PhoenixKitTemplatesEditor.I18nSmokeTest do
 
   for {locale, title, name} <- [
         {"et", "Kirjade mallid", "Mallide redaktor"},
-        {"ru", "Шаблоны писем", "Редактор шаблонов"}
+        {"ru", "Шаблоны писем", "Редактор шаблонов"},
+        {"uk", "Шаблони листів", "Редактор шаблонів"}
       ] do
     test "the Settings item label and the module name translate to #{locale}" do
       [%{label: label, gettext_backend: backend}] = PhoenixKitTemplatesEditor.settings_tabs()
