@@ -198,7 +198,7 @@ msgstr "Не видалено: %{reason}"
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3634
 #, elixir-autogen, elixir-format
 msgid "Not offered for sending: no subject or body in %{locale}."
-msgstr "Не пропонуватиметься для надсилання: немає теми або тексту листа мовою %{locale}."
+msgstr "Не пропонується для надсилання: немає теми або тексту листа мовою %{locale}."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:1492
 #: lib/phoenix_kit_templates_editor/web/editor.ex:1615
@@ -312,7 +312,7 @@ msgstr "Цей файл не є коректним текстом UTF-8; вип�
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3558
 #, elixir-autogen, elixir-format
 msgid "Unknown placeholders: %{names}"
-msgstr "Невідомі підстановки: %{names}"
+msgstr "Невідомі плейсхолдери: %{names}"
 
 #: lib/phoenix_kit_templates_editor/web/editor/variables_panel.ex:20
 #, elixir-autogen, elixir-format
@@ -327,7 +327,7 @@ msgstr "Вам не дозволено змінювати шаблони: ніч
 #: lib/phoenix_kit_templates_editor/web/editor.ex:2803
 #, elixir-autogen, elixir-format
 msgid "already gone"
-msgstr "уже видалено"
+msgstr "уже немає"
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3681
 #, elixir-autogen, elixir-format
@@ -453,7 +453,7 @@ msgstr "Редактор шаблонів вимкнено: шаблони по�
 #: lib/phoenix_kit_templates_editor/web/section.ex:287
 #, elixir-autogen, elixir-format
 msgid "These templates are not offered to “Preview emails”: the templates directory is not the one the emails are read from."
-msgstr "Ці шаблони не пропонуються в «Попередньому перегляді листів»: папка шаблонів не та, з якої читаються листи."
+msgstr "Ці шаблони не пропонуються на сторінці «Попередній перегляд листів»: папка шаблонів не та, з якої читаються листи."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3707
 #, elixir-autogen, elixir-format
@@ -474,12 +474,12 @@ msgstr "це тривало надто довго"
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:280
 #, elixir-autogen, elixir-format
 msgid "%{count} not shown here"
-msgstr "тут не показано: %{count}"
+msgstr "%{count} (тут не показано)"
 
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:283
 #, elixir-autogen, elixir-format
 msgid "%{emails} and %{count} more not shown here"
-msgstr "%{emails}; ще не показано тут: %{count}"
+msgstr "%{emails} та ще %{count} (тут не показано)"
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:1711
 #, elixir-autogen, elixir-format
@@ -609,12 +609,12 @@ msgstr "немає"
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:69
 #, elixir-autogen, elixir-format
 msgid "“%{group}” is not one of this editor’s layouts: nothing was changed."
-msgstr "«%{group}» не є оформленням цього редактора: нічого не змінено."
+msgstr "«%{group}» не входить до оформлень цього редактора: нічого не змінено."
 
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:264
 #, elixir-autogen, elixir-format
 msgid "“%{group}” is the layout of %{emails}: give them another layout first."
-msgstr "«%{group}» — оформлення листів %{emails}: спочатку призначте їм інше."
+msgstr "Оформлення «%{group}» використовують листи: %{emails}. Спочатку призначте їм інше оформлення."
 
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:115
 #, elixir-autogen, elixir-format
@@ -650,17 +650,17 @@ msgstr "«%{name}» тепер має оформлення «%{group}»."
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3808
 #, elixir-autogen, elixir-format
 msgid "%{names} belongs to the header, footer and layout, not to this email: in its body it stays as typed. Save anyway?"
-msgstr "%{names} — змінна шапки, підвалу й макета, а не цього листа: у тексті листа вона залишиться так, як введено. Усе одно зберегти?"
+msgstr "%{names} — це зі змінних шапки, підвалу й макета сторінки, а не цього листа: у тексті листа це залишиться так, як введено. Усе одно зберегти?"
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3815
 #, elixir-autogen, elixir-format
 msgid "%{names} is not a variable of headers, footers and layouts — an email's, or the page layout's: here it stays as typed. Save anyway?"
-msgstr "%{names} — не змінна шапок, підвалів і макетів, а листа або макета сторінки: тут вона залишиться так, як введено. Усе одно зберегти?"
+msgstr "Серед спільних змінних шапки, підвалу й оформлення немає %{names}: це зі змінних листа або макета сторінки, тож тут це залишиться так, як введено. Усе одно зберегти?"
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:1274
 #, elixir-autogen, elixir-format
 msgid "%{names} is not a variable of this template: it stays in the message as typed."
-msgstr "%{names} — не змінна цього шаблону: у листі вона залишиться так, як введено."
+msgstr "Серед змінних цього шаблону немає %{names}: у листі це залишиться так, як введено."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3383
 #, elixir-autogen, elixir-format
@@ -701,7 +701,7 @@ msgstr "«%{name}» створено з вбудованого тексту."
 #: lib/phoenix_kit_templates_editor/web/editor.ex:1875
 #, elixir-autogen, elixir-format
 msgid "Created “%{name}” from the Emails module's database template."
-msgstr "«%{name}» створено із шаблону модуля Emails у базі даних."
+msgstr "«%{name}» створено із шаблону з бази даних модуля «Листи»."
 
 #: lib/phoenix_kit_templates_editor/web/editor/variables_panel.ex:69
 #, elixir-autogen, elixir-format
@@ -723,12 +723,12 @@ msgstr "Не створено: %{reason}"
 #: lib/phoenix_kit_templates_editor/web/editor.ex:1255
 #, elixir-autogen, elixir-format
 msgid "Not saved: %{names} would be put into the message without escaping. Write them with two braces; three are only for %{allowed}."
-msgstr "Не збережено: %{names} потрапить у лист без екранування. Записуйте їх у двох фігурних дужках; у трьох — лише %{allowed}."
+msgstr "Не збережено: без екранування в лист потрапило б таке: %{names}. Записуйте це у двох фігурних дужках; у трьох — лише %{allowed}."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3378
 #, elixir-autogen, elixir-format
 msgid "Not saved: the file changed on disk since you opened it — edited by hand, by a git pull or by another user. Your changes are still in the form; reload to work on what is on disk now."
-msgstr "Не збережено: файл змінився на диску після того, як ви його відкрили, — вручну, через git pull або іншим користувачем. Ваші зміни залишилися у формі; перечитайте, щоб працювати з тим, що зараз на диску."
+msgstr "Не збережено: відколи ви відкрили файл, він змінився на диску — його відредагували вручну, оновили через git pull або це зробив інший користувач. Ваші зміни залишилися у формі; перечитайте, щоб працювати з тим, що зараз на диску."
 
 #: lib/phoenix_kit_templates_editor/web/editor/save.ex:68
 #, elixir-autogen, elixir-format
@@ -820,12 +820,12 @@ msgstr "файлу немає"
 #: lib/phoenix_kit_templates_editor/test_send.ex:89
 #, elixir-autogen, elixir-format
 msgid "one test email in %{interval} s: wait %{seconds} s."
-msgstr "один тестовий лист на %{interval} с: зачекайте %{seconds} с."
+msgstr "один тестовий лист за %{interval} с: зачекайте %{seconds} с."
 
 #: lib/phoenix_kit_templates_editor/web/editor/variables_panel.ex:75
 #, elixir-autogen, elixir-format
 msgid "rendered HTML, three braces"
-msgstr "готовий HTML, три дужки"
+msgstr "готовий HTML, три фігурні дужки"
 
 #: lib/phoenix_kit_templates_editor/test_send.ex:96
 #, elixir-autogen, elixir-format
@@ -835,7 +835,7 @@ msgstr "тестові листи недоступні: процеси моду�
 #: lib/phoenix_kit_templates_editor/web/editor/module_emails.ex:243
 #, elixir-autogen, elixir-format
 msgid "the Emails module's database template"
-msgstr "шаблон модуля Emails у базі даних"
+msgstr "шаблон модуля «Листи» в базі даних"
 
 #: lib/phoenix_kit_templates_editor/web/editor/module_emails.ex:247
 #, elixir-autogen, elixir-format
@@ -891,7 +891,7 @@ msgstr "тут папка шаблонів не може перевищуват�
 #: lib/phoenix_kit_templates_editor/web/editor.ex:1249
 #, elixir-autogen, elixir-format
 msgid "Not saved: %{names} would be put into the message without escaping. Write them with two braces: no variable is written with three here."
-msgstr "Не збережено: %{names} потрапить у лист без екранування. Записуйте їх у двох фігурних дужках: жодна змінна тут не пишеться в трьох."
+msgstr "Не збережено: без екранування в лист потрапило б таке: %{names}. Записуйте це у двох фігурних дужках: жодна змінна тут не пишеться в трьох."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3065
 #, elixir-autogen, elixir-format
@@ -1025,7 +1025,7 @@ msgstr "Власні шаблони сайту не показано."
 #: lib/phoenix_kit_templates_editor/web/section.ex:256
 #, elixir-autogen, elixir-format
 msgid "Nothing can be edited here until the application's configuration (%{block}) says what to show:"
-msgstr "Тут нічого редагувати, доки в конфігурації застосунку (%{block}) не вказано, що показувати:"
+msgstr "Тут нічого не можна редагувати, доки в конфігурації застосунку (%{block}) не вказано, що показувати:"
 
 #: lib/phoenix_kit_templates_editor/web/section.ex:204
 #, elixir-autogen, elixir-format

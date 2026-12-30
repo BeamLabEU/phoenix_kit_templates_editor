@@ -4,7 +4,7 @@ defmodule PhoenixKitTemplatesEditor.Web.Editor do
 
   Moved here from `phoenix_kit_templates` 0.2.4 (`PhoenixKit.Templates.Editor`),
   where it was plain English; here every string goes through the module's
-  Gettext backend (`PhoenixKitTemplatesEditor.Gettext`, en/et/ru) in the
+  Gettext backend (`PhoenixKitTemplatesEditor.Gettext`, en/et/ru/uk) in the
   language of the page. The markup is HEEx with daisyUI class names; the
   host's Tailwind finds them through the module's `css_sources/0`.
 
