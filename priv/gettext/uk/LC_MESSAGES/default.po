@@ -660,7 +660,7 @@ msgstr "Серед спільних змінних шапки, підвалу й
 #: lib/phoenix_kit_templates_editor/web/editor.ex:1274
 #, elixir-autogen, elixir-format
 msgid "%{names} is not a variable of this template: it stays in the message as typed."
-msgstr "Серед змінних цього шаблону немає %{names}: у листі це залишиться так, як введено."
+msgstr "серед змінних цього шаблону немає %{names}: у листі це залишиться так, як введено."
 
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3383
 #, elixir-autogen, elixir-format
