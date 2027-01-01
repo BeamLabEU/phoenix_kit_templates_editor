@@ -58,6 +58,60 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorLetterTest do
     assert leaf_id(view) == doc
   end
 
+  # A second click while the first one's flush is on its way must not take its
+  # place: a Save dropped so would leave the writer asked to discard the body
+  # they have just saved.
+  test "a switch clicked before the flush arrives runs after the Save", %{tmp_dir: root} do
+    view = letter(root)
+    doc = leaf_id(view)
+    leaf_message(view, {:leaf_focus, %{editor_id: doc}})
+
+    save(view, %{})
+    assert_push_event(view, "leaf-command:" <> ^doc, %{action: "flush", ref: first})
+    tab(view, "ru")
+    assert_push_event(view, "leaf-command:" <> ^doc, %{action: "flush", ref: second})
+
+    edit_body(view, "Last keystroke")
+    leaf_message(view, {:leaf_flushed, %{editor_id: doc, ref: first}})
+    leaf_message(view, {:leaf_flushed, %{editor_id: doc, ref: second}})
+
+    assert read(root, "markdown.et.md") == {:ok, "Last keystroke"}
+    refute has_element?(view, "#editor-confirm-switch")
+    refute leaf_id(view) == doc
+  end
+
+  test "Save clicked twice before the flush arrives saves once", %{tmp_dir: root} do
+    view = letter(root)
+    doc = leaf_id(view)
+    leaf_message(view, {:leaf_focus, %{editor_id: doc}})
+
+    save(view, %{})
+    save(view, %{})
+    assert_push_event(view, "leaf-command:" <> ^doc, %{action: "flush"})
+    assert_push_event(view, "leaf-command:" <> ^doc, %{action: "flush", ref: second})
+
+    edit_body(view, "Last keystroke")
+    html = leaf_message(view, {:leaf_flushed, %{editor_id: doc, ref: second}})
+
+    assert read(root, "markdown.et.md") == {:ok, "Last keystroke"}
+    assert html =~ "Saved."
+  end
+
+  # Leaf has its own catalogue; the editor hands it the language of the page.
+  test "Leaf's own buttons are in the page's language", %{tmp_dir: root} do
+    view = letter(root, %{locale: "uk"})
+
+    titles =
+      view
+      |> render()
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query("#editor-body [phx-hook='Leaf'] button")
+      |> LazyHTML.attribute("title")
+
+    assert "Жирний" in titles
+    refute "Bold" in titles
+  end
+
   test "a frame letter's conversion callbacks share one task outside the page", %{tmp_dir: root} do
     owner = self()
 

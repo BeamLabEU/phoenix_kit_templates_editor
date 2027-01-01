@@ -68,6 +68,12 @@ defmodule PhoenixKitTemplatesEditor.Web.EditorCSPTest do
 
       refute leaf_id(view) == first
       assert leaf_nonces(render(view)) == @nonces
+
+      # Every inline tag of the editor, as the policy reads them.
+      PhoenixKit.Test.CSP.assert_nonced(render(view), %{
+        script: "script-n0nce",
+        style: "style-n0nce"
+      })
     end
   end
 

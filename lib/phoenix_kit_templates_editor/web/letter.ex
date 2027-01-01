@@ -36,7 +36,8 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
   what a letter carries — undo and redo, bold, italic, lists, a link, clear
   formatting — and, since that preset cannot be trimmed further, strike-through,
   inline code and emoji, all of which the letter's renderer draws. A letter
-  opens in the mode the writer chose last.
+  opens in the mode the writer chose last. Leaf's own labels come from its own
+  catalogue, in the language of this module's (`locale`).
 
   Leaf's slash menu (`/` at the start of a line) and its controls on tables
   stay on, as Leaf has them by default. The menu offers more than the toolbar:
@@ -207,6 +208,7 @@ defmodule PhoenixKitTemplatesEditor.Web.Letter do
         placeholder={gettext("Write the letter here")}
         height="420px"
         debounce={400}
+        locale={Gettext.get_locale(PhoenixKitTemplatesEditor.Gettext)}
         script_nonce={PhoenixKitWeb.CSP.nonce(:script) || ""}
         style_nonce={PhoenixKitWeb.CSP.nonce(:style)}
       />

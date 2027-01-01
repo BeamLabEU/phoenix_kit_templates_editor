@@ -34,40 +34,40 @@ msgstr ""
 msgid "The template editor is not configured correctly."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2539
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2555
 #, elixir-autogen, elixir-format
 msgid "%{message} But the host's %{role} failed: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3184
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3356
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3423
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3200
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3372
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3439
 #: lib/phoenix_kit_templates_editor/web/editor/layouts_panel.ex:64
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2980
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2996
 #, elixir-autogen, elixir-format
 msgid "Copy of %{name}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3007
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3023
 #, elixir-autogen, elixir-format
 msgid "Create"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1684
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1700
 #, elixir-autogen, elixir-format
 msgid "Created “%{name}” as a copy of “%{from}”."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3154
 #: lib/phoenix_kit_templates_editor/web/editor.ex:3170
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3194
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3331
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3342
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3366
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3186
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3210
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3347
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3358
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3382
 #: lib/phoenix_kit_templates_editor/web/editor/layouts_panel.ex:47
 #: lib/phoenix_kit_templates_editor/web/editor/layouts_panel.ex:74
 #: lib/phoenix_kit_templates_editor/web/editor/layouts_panel.ex:179
@@ -75,37 +75,37 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3345
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3361
 #, elixir-autogen, elixir-format
 msgid "Delete the files without a language of “%{name}”?"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3173
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3189
 #, elixir-autogen, elixir-format
 msgid "Delete “%{name}” and all its files?"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1760
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1776
 #, elixir-autogen, elixir-format
 msgid "Deleted the files without a language of “%{name}”."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1729
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1745
 #, elixir-autogen, elixir-format
 msgid "Deleted “%{name}”."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2977
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2993
 #, elixir-autogen, elixir-format
 msgid "Empty"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3518
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3534
 #, elixir-autogen, elixir-format
 msgid "Fill text from content"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1478
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1494
 #, elixir-autogen, elixir-format
 msgid "Filled %{target} from %{source}. It is not saved yet: check it, then Save."
 msgstr ""
@@ -125,12 +125,12 @@ msgstr ""
 msgid "Markdown"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3530
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3546
 #, elixir-autogen, elixir-format
 msgid "Markdown → HTML"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2926
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2942
 #, elixir-autogen, elixir-format
 msgid "Messages"
 msgstr ""
@@ -140,23 +140,23 @@ msgstr ""
 msgid "No HTML."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1488
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1504
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:63
 #, elixir-autogen, elixir-format
 msgid "No changes."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3548
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3564
 #, elixir-autogen, elixir-format
 msgid "No file."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2885
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2901
 #, elixir-autogen, elixir-format
 msgid "No template directory is configured."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2919
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2935
 #, elixir-autogen, elixir-format
 msgid "No templates yet."
 msgstr ""
@@ -166,58 +166,58 @@ msgstr ""
 msgid "No text."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1431
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1447
 #, elixir-autogen, elixir-format
 msgid "Not converted: %{part} is not valid UTF-8 text on disk; fix it there first."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1441
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1457
 #, elixir-autogen, elixir-format
 msgid "Not converted: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1620
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1693
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1636
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1709
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:144
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:182
 #, elixir-autogen, elixir-format
 msgid "Not copied: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1763
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1779
 #, elixir-autogen, elixir-format
 msgid "Not deleted: %{errors}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1734
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1750
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:232
 #, elixir-autogen, elixir-format
 msgid "Not deleted: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3634
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3650
 #, elixir-autogen, elixir-format
 msgid "Not offered for sending: no subject or body in %{locale}."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1492
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1615
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1508
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1631
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:80
 #, elixir-autogen, elixir-format
 msgid "Not saved: %{errors}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1423
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1439
 #, elixir-autogen, elixir-format
 msgid "Nothing to convert: Markdown and HTML are empty."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1426
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1442
 #, elixir-autogen, elixir-format
 msgid "Nothing to convert: Markdown is empty."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3573
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3589
 #: lib/phoenix_kit_templates_editor/web/editor/preview_pane.ex:56
 #, elixir-autogen, elixir-format
 msgid "Preview"
@@ -228,17 +228,17 @@ msgstr ""
 msgid "Preview unavailable: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3513
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3529
 #, elixir-autogen, elixir-format
 msgid "Put the Markdown, or else the HTML, as plain text in Text. Not saved until you Save."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3528
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3544
 #, elixir-autogen, elixir-format
 msgid "Put the Markdown, rendered, in HTML. Not saved until you Save."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3502
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3518
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr ""
@@ -248,22 +248,22 @@ msgstr ""
 msgid "Save the template to preview it."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1489
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1505
 #, elixir-autogen, elixir-format
 msgid "Saved."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1497
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1513
 #, elixir-autogen, elixir-format
 msgid "Saved: %{saved}. Not saved: %{errors}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3069
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3085
 #, elixir-autogen, elixir-format
 msgid "Select a template."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2974
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2990
 #: lib/phoenix_kit_templates_editor/web/editor/layouts_panel.ex:123
 #, elixir-autogen, elixir-format
 msgid "Start from"
@@ -279,7 +279,7 @@ msgstr ""
 msgid "Subject:"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2966
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2982
 #, elixir-autogen, elixir-format
 msgid "Template name"
 msgstr ""
@@ -289,27 +289,27 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1534
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1550
 #, elixir-autogen, elixir-format
 msgid "There is no “%{name}” to copy."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3317
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3333
 #, elixir-autogen, elixir-format
 msgid "These files without a language are not used: an email is sent only in its own languages."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:930
+#: lib/phoenix_kit_templates_editor/web/editor.ex:946
 #, elixir-autogen, elixir-format
 msgid "These templates are read-only here: nothing was changed."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3716
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3732
 #, elixir-autogen, elixir-format
 msgid "This file is not valid UTF-8 text; fix it on disk to edit it here."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3558
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3574
 #, elixir-autogen, elixir-format
 msgid "Unknown placeholders: %{names}"
 msgstr ""
@@ -319,92 +319,92 @@ msgstr ""
 msgid "Variables"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:936
+#: lib/phoenix_kit_templates_editor/web/editor.ex:952
 #, elixir-autogen, elixir-format
 msgid "You are not allowed to change templates: nothing was changed."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2803
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2819
 #, elixir-autogen, elixir-format
 msgid "already gone"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3681
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3697
 #, elixir-autogen, elixir-format
 msgid "changed %{time}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1002
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2791
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1018
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2807
 #, elixir-autogen, elixir-format
 msgid "larger than %{size} KiB"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2968
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2984
 #: lib/phoenix_kit_templates_editor/web/editor/layouts_panel.ex:118
 #, elixir-autogen, elixir-format
 msgid "name"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2796
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2812
 #, elixir-autogen, elixir-format
 msgid "not a part this editor writes"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2797
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2813
 #, elixir-autogen, elixir-format
 msgid "not a valid language tag"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2795
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2811
 #, elixir-autogen, elixir-format
 msgid "not a valid template name"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3108
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3124
 #, elixir-autogen, elixir-format
 msgid "not saved yet"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2794
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2810
 #, elixir-autogen, elixir-format
 msgid "not valid UTF-8 text"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2801
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2817
 #, elixir-autogen, elixir-format
 msgid "the path leads outside the template directory"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2798
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2814
 #, elixir-autogen, elixir-format
 msgid "the template directory does not exist"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2458
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2474
 #, elixir-autogen, elixir-format
 msgid "unexpected preview result"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1460
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1463
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1476
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1479
 #, elixir-autogen, elixir-format
 msgid "unexpected result"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1522
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1840
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1538
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1856
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:133
 #, elixir-autogen, elixir-format
 msgid "“%{name}” already exists."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1509
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1525
 #, elixir-autogen, elixir-format
 msgid "“%{name}” is not a valid template name: use lowercase letters, digits, “_” and “-”, with at most one leading “_”."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1648
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1664
 #, elixir-autogen, elixir-format
 msgid "“%{name}” is not allowed here: names must start with %{prefixes}."
 msgstr ""
@@ -419,8 +419,8 @@ msgstr ""
 msgid "%{file} is larger than %{size} KiB: not read."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2531
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2534
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2547
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2550
 #, elixir-autogen, elixir-format
 msgid "%{message} But: %{warning}"
 msgstr ""
@@ -435,7 +435,7 @@ msgstr ""
 msgid "Everything here is committed to git."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1436
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1452
 #, elixir-autogen, elixir-format
 msgid "Not converted: %{part} cannot be read here."
 msgstr ""
@@ -455,18 +455,18 @@ msgstr ""
 msgid "These templates are not offered to “Preview emails”: the templates directory is not the one the emails are read from."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3707
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3723
 #, elixir-autogen, elixir-format
 msgid "This file is a link or outside the template directory: it is not read here."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3711
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3727
 #, elixir-autogen, elixir-format
 msgid "This file is larger than %{size} KiB: it is not read here."
 msgstr ""
 
 #: lib/phoenix_kit_templates_editor/preview.ex:77
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2793
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2809
 #, elixir-autogen, elixir-format
 msgid "it took too long"
 msgstr ""
@@ -481,12 +481,12 @@ msgstr ""
 msgid "%{emails} and %{count} more not shown here"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1711
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1727
 #, elixir-autogen, elixir-format
 msgid "%{files} could not be left out of the copy."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2991
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3007
 #, elixir-autogen, elixir-format
 msgid "Also copy the host’s own files:"
 msgstr ""
@@ -526,8 +526,8 @@ msgstr ""
 msgid "Header"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3291
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3305
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3307
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3321
 #, elixir-autogen, elixir-format
 msgid "Layout"
 msgstr ""
@@ -549,7 +549,7 @@ msgstr ""
 msgid "New layout"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3731
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3747
 #, elixir-autogen, elixir-format
 msgid "No email uses it."
 msgstr ""
@@ -559,7 +559,7 @@ msgstr ""
 msgid "Page layout"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3041
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3057
 #, elixir-autogen, elixir-format
 msgid "Shared parts"
 msgstr ""
@@ -569,18 +569,18 @@ msgstr ""
 msgid "There is no layout “%{name}” to copy."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3734
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3750
 #, elixir-autogen, elixir-format
 msgid "Used by %{emails}."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3721
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3737
 #: lib/phoenix_kit_templates_editor/web/editor/layouts_panel.ex:167
 #, elixir-autogen, elixir-format
 msgid "default"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3722
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3738
 #, elixir-autogen, elixir-format
 msgid "default (%{group})"
 msgstr ""
@@ -600,7 +600,7 @@ msgstr ""
 msgid "its own, not editable here"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1659
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1675
 #: lib/phoenix_kit_templates_editor/web/editor/module_emails.ex:253
 #, elixir-autogen, elixir-format
 msgid "none"
@@ -621,18 +621,18 @@ msgstr ""
 msgid "“%{name}” is not a valid layout name: use lowercase letters, digits and “-”."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1633
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1649
 #, elixir-autogen, elixir-format
 msgid "“%{name}” is not created here: core or a module sends this email."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1642
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1658
 #: lib/phoenix_kit_templates_editor/web/editor/layout_actions.ex:126
 #, elixir-autogen, elixir-format
 msgid "“%{name}” is not in this editor’s layouts (%{layouts})."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1636
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1652
 #, elixir-autogen, elixir-format
 msgid "“%{name}” is shared by every email, core’s own (sign-in, password reset) among them: not editable here."
 msgstr ""
@@ -647,22 +647,22 @@ msgstr ""
 msgid "“%{name}” now has the layout “%{group}”."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3808
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3824
 #, elixir-autogen, elixir-format
 msgid "%{names} belongs to the header, footer and layout, not to this email: in its body it stays as typed. Save anyway?"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3815
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3831
 #, elixir-autogen, elixir-format
 msgid "%{names} is not a variable of headers, footers and layouts — an email's, or the page layout's: here it stays as typed. Save anyway?"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1274
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1290
 #, elixir-autogen, elixir-format
 msgid "%{names} is not a variable of this template: it stays in the message as typed."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3383
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3399
 #, elixir-autogen, elixir-format
 msgid "%{part} on disk now:"
 msgstr ""
@@ -693,12 +693,12 @@ msgstr ""
 msgid "Create file from the database template"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1878
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1894
 #, elixir-autogen, elixir-format
 msgid "Created “%{name}” from its built-in text."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1875
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1891
 #, elixir-autogen, elixir-format
 msgid "Created “%{name}” from the Emails module's database template."
 msgstr ""
@@ -713,19 +713,19 @@ msgstr ""
 msgid "Module emails"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1843
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1893
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1897
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1859
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1909
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1913
 #, elixir-autogen, elixir-format
 msgid "Not created: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1255
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1271
 #, elixir-autogen, elixir-format
 msgid "Not saved: %{names} would be put into the message without escaping. Write them with two braces; three are only for %{allowed}."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3378
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3394
 #, elixir-autogen, elixir-format
 msgid "Not saved: the file changed on disk since you opened it — edited by hand, by a git pull or by another user. Your changes are still in the form; reload to work on what is on disk now."
 msgstr ""
@@ -735,43 +735,43 @@ msgstr ""
 msgid "Not saved: the subject must be one line of at most %{max} bytes."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1929
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1932
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1945
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1948
 #, elixir-autogen, elixir-format
 msgid "Not sent: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1338
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1354
 #, elixir-autogen, elixir-format
 msgid "Read again from disk."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2913
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2929
 #: lib/phoenix_kit_templates_editor/web/section.ex:360
 #, elixir-autogen, elixir-format
 msgid "Read the templates again from disk: after a change by hand or a git pull."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2917
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3398
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2933
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3414
 #: lib/phoenix_kit_templates_editor/web/section.ex:358
 #, elixir-autogen, elixir-format
 msgid "Reload"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3409
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3433
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3425
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3449
 #, elixir-autogen, elixir-format
 msgid "Save anyway"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3142
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3158
 #: lib/phoenix_kit_templates_editor/web/editor/module_emails.ex:107
 #, elixir-autogen, elixir-format
 msgid "Send to me"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1926
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1942
 #, elixir-autogen, elixir-format
 msgid "Sent to %{address}."
 msgstr ""
@@ -797,7 +797,7 @@ msgstr ""
 msgid "built-in text"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3387
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3403
 #, elixir-autogen, elixir-format
 msgid "cannot be read here"
 msgstr ""
@@ -812,12 +812,12 @@ msgstr ""
 msgid "has its own file"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3385
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3401
 #, elixir-autogen, elixir-format
 msgid "no file"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/test_send.ex:89
+#: lib/phoenix_kit_templates_editor/test_send.ex:90
 #, elixir-autogen, elixir-format
 msgid "one test email in %{interval} s: wait %{seconds} s."
 msgstr ""
@@ -827,7 +827,7 @@ msgstr ""
 msgid "rendered HTML, three braces"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/test_send.ex:96
+#: lib/phoenix_kit_templates_editor/test_send.ex:97
 #, elixir-autogen, elixir-format
 msgid "test emails are not available: the module's processes are not running."
 msgstr ""
@@ -842,7 +842,7 @@ msgstr ""
 msgid "the file %{file}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/test_send.ex:71
+#: lib/phoenix_kit_templates_editor/test_send.ex:72
 #, elixir-autogen, elixir-format
 msgid "the page does not tell who you are."
 msgstr ""
@@ -852,53 +852,53 @@ msgstr ""
 msgid "this file"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/test_send.ex:78
+#: lib/phoenix_kit_templates_editor/test_send.ex:79
 #, elixir-autogen, elixir-format
 msgid "you may not see these templates."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1837
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1853
 #, elixir-autogen, elixir-format
 msgid "“%{name}” may not be overridden here."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1547
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1563
 #, elixir-autogen, elixir-format
 msgid "%{file} is a link or outside the template directory: nothing is written there."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1323
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1339
 #, elixir-autogen, elixir-format
 msgid "Read again a moment ago: wait %{seconds} s."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3078
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3094
 #, elixir-autogen, elixir-format
 msgid "This email lets people into their account or warns them about a sign-in: a mistake in it can keep everyone out or hide an intrusion. Send it to yourself before relying on it."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1579
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1595
 #, elixir-autogen, elixir-format
 msgid "the templates directory already holds %{count} templates, as many as it may here."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1585
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1889
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1601
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1905
 #, elixir-autogen, elixir-format
 msgid "the templates directory may not grow past %{size} KiB here."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1249
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1265
 #, elixir-autogen, elixir-format
 msgid "Not saved: %{names} would be put into the message without escaping. Write them with two braces: no variable is written with three here."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3065
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3081
 #, elixir-autogen, elixir-format
 msgid "Back to the list"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2879
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2895
 #, elixir-autogen, elixir-format
 msgid "Default"
 msgstr ""
@@ -913,7 +913,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3495
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3511
 #, elixir-autogen, elixir-format
 msgid "Switching language or template drops unsaved changes."
 msgstr ""
@@ -929,70 +929,70 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/letter.ex:179
+#: lib/phoenix_kit_templates_editor/web/letter.ex:198
 #, elixir-autogen, elixir-format
 msgid "Body"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3219
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3235
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3255
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3271
 #, elixir-autogen, elixir-format
 msgid "Discard the changes"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3207
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3223
 #, elixir-autogen, elixir-format
 msgid "Made from the body when you save; it is not edited by hand."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3245
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3261
 #, elixir-autogen, elixir-format
 msgid "Stay"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3131
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3205
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3147
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3221
 #, elixir-autogen, elixir-format
 msgid "Text version"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3481
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3497
 #, elixir-autogen, elixir-format
 msgid "This letter’s HTML is written by hand: Leaf does not edit it, and it is what the recipient sees."
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3231
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3247
 #, elixir-autogen, elixir-format
 msgid "Unsaved changes"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/letter.ex:189
+#: lib/phoenix_kit_templates_editor/web/letter.ex:208
 #, elixir-autogen, elixir-format
 msgid "Write the letter here"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1082
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1098
 #, elixir-autogen, elixir-format
 msgid "the text version could not be made: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:1001
+#: lib/phoenix_kit_templates_editor/web/editor.ex:1017
 #, elixir-autogen, elixir-format
 msgid "Body: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:3234
+#: lib/phoenix_kit_templates_editor/web/editor.ex:3250
 #, elixir-autogen, elixir-format
 msgid "There are changes that are not saved. Leave without saving them?"
 msgstr ""
 
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2940
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2941
-#: lib/phoenix_kit_templates_editor/web/editor.ex:2953
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2956
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2957
+#: lib/phoenix_kit_templates_editor/web/editor.ex:2969
 #, elixir-autogen, elixir-format
 msgid "New message"
 msgstr ""

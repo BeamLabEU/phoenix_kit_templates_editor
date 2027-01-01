@@ -87,14 +87,13 @@ defmodule PhoenixKitTemplatesEditor.MixProject do
     [
       # PhoenixKit provides the Module behaviour, Settings and the Settings
       # menu this module adds a page to.
-      # Floor 3.14.1, the core this module is built and tested against. Core
-      # requires Leaf 0.15, the one this module's editor is written for
-      # (below), since 3.12. `PhoenixKitWeb.CSP` with
-      # `stamp_styles/2` (the page's nonces for Leaf and the preview's
-      # `srcdoc`) is there since 3.11. Ceiling open through every core 3.x.
+      # Floor 3.15.0, the core this module is built and tested against. It
+      # requires Leaf 0.18.3, as this module does (below), and its mailer's
+      # description of a failed send masks credentials too ("Send to me").
+      # Ceiling open through every core 3.x.
       # Compound form, never a three-segment `~>`, which would pin a single
       # core minor (see test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.14.1 and < 4.0.0"),
+      pk_dep(:phoenix_kit, ">= 3.15.0 and < 4.0.0"),
 
       # mdex_native (pulled in transitively through phoenix_kit's mdex dep)
       # builds from source when MDEX_NATIVE_BUILD=1 is set in the
@@ -109,11 +108,12 @@ defmodule PhoenixKitTemplatesEditor.MixProject do
       # directly.
       pk_dep(:phoenix_kit_templates, "~> 0.2.5"),
 
-      # Match core's two-segment Leaf requirement so a later 0.x minor
-      # can be installed without a new release of the template editor.
+      # Core's own Leaf requirement, so a later 0.x minor can be installed
+      # without a new release of the template editor. Never a three-segment
+      # `~> 0.18.3`, which would pin one minor.
       # Core loads `leaf.js` through the lazy `Leaf` hook in
       # `window.PhoenixKitHooks`. See README for hosts without this hook.
-      {:leaf, "~> 0.15"},
+      {:leaf, ">= 0.18.3 and < 1.0.0"},
 
       # LiveView is needed for the settings section.
       {:phoenix_live_view, "~> 1.1"},

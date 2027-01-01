@@ -26,7 +26,7 @@ templates, replaces none of PhoenixKit's emails and writes no file. It says so,
 naming the keys to set (`name_prefixes`, `overridable`, `editable`); see
 [Configuration](#configuration).
 
-Requires `phoenix_kit` 3.14.1 or later (below 4.0).
+Requires `phoenix_kit` 3.15.0 or later (below 4.0).
 
 ### No hook for the scope
 
@@ -64,7 +64,7 @@ HTML file keeps that file in a code field with a note. Headers, footers and
 layouts keep their code fields. *Text version* in the template's actions shows
 the derived text, read only.
 
-The editor requires Leaf `~> 0.15` (0.15.0 through later 0.x releases).
+The editor requires Leaf 0.18.3 or later (below 1.0), as PhoenixKit does.
 Leaf's slash menu (`/` at the start of a line) and its controls on tables are
 on, as Leaf has them by default. The menu offers more than the toolbar, and
 more than an email carries: headings, tables, quotations, code blocks, rules
@@ -85,7 +85,8 @@ Only a host that does not use `PhoenixKitHooks` loads Leaf itself: in `app.js`,
 `window.LeafHooks`) and spread `...(window.LeafHooks || {})` into the
 LiveSocket's `hooks`, as in Leaf's own README. The JS and the Hex package must
 be the same version, or the body stays on its loading text. Leaf's own buttons
-are in English.
+are in the page's language where Leaf has a catalogue for it (Estonian,
+Russian and Ukrainian among them), else in English.
 
 Under a nonce-based Content-Security-Policy (`config :phoenix_kit,
 csp_nonce_assign_key: …`) the editor is given the page's nonces: Leaf's inline

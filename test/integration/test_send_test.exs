@@ -13,6 +13,16 @@ defmodule PhoenixKitTemplatesEditor.Integration.TestSendTest do
 
   @moduletag :tmp_dir
 
+  defmodule RefusingAdapter do
+    # A relay that quotes the address and the credentials in its refusal.
+    use Swoosh.Adapter
+
+    @impl true
+    def deliver(%{to: [{_name, address}]}, _config) do
+      {:error, {:permanent_failure, "550 <#{address}>", %{password: "hunter2-secret"}}}
+    end
+  end
+
   setup %{tmp_dir: tmp} do
     root = Path.join(tmp, "templates")
     File.mkdir_p!(Path.join(root, "shop_offer"))
@@ -40,9 +50,9 @@ defmodule PhoenixKitTemplatesEditor.Integration.TestSendTest do
     %{config: config, scope: scope, user: user, root: root}
   end
 
-  defp with_test_mailer(fun) do
+  defp with_test_mailer(adapter \\ Swoosh.Adapters.Test, fun) do
     previous = Application.get_env(:phoenix_kit, PhoenixKit.Mailer)
-    Application.put_env(:phoenix_kit, PhoenixKit.Mailer, adapter: Swoosh.Adapters.Test)
+    Application.put_env(:phoenix_kit, PhoenixKit.Mailer, adapter: adapter)
 
     try do
       fun.()
@@ -187,6 +197,29 @@ defmodule PhoenixKitTemplatesEditor.Integration.TestSendTest do
     assert email.to == [{"", ctx.user.email}]
     assert email.subject == "Offer 37"
     assert email.html_body =~ "Hello"
+  end
+
+  test "a mailer's error is told and logged without addresses and credentials", ctx do
+    Logger.put_module_level(TestSend, :info)
+    on_exit(fn -> Logger.delete_module_level(TestSend) end)
+
+    log =
+      capture_log(fn ->
+        with_test_mailer(RefusingAdapter, fn ->
+          result = TestSend.deliver(ctx.config, ctx.scope, "shop_offer", "en", nil)
+          send(self(), {:result, result})
+        end)
+      end)
+
+    assert_received {:result, {:error, message}}
+
+    for text <- [message, log] do
+      assert text =~ "permanent_failure"
+      refute text =~ ctx.user.email
+      refute text =~ "hunter2-secret"
+    end
+
+    assert log =~ "[PhoenixKitTemplatesEditor] test email"
   end
 
   # The host's callback sends the host's own emails; an email

@@ -467,10 +467,15 @@ defmodule PhoenixKitTemplatesEditor.Web.Editor do
 
   def update(
         %{leaf: {:leaf_flushed, %{editor_id: doc, ref: ref}}},
-        %{assigns: %{body: %{doc: doc}, pending_body_action: {doc, ref, event, params}}} = socket
+        %{assigns: %{body: %{doc: doc}, pending_body_action: {doc, ref, actions}}} = socket
       ) do
     # Leaf delivers the matching change (including its dirty flag) before the acknowledgement.
-    {:noreply, socket} = dispatch_event(event, params, assign(socket, pending_body_action: nil))
+    socket =
+      Enum.reduce(actions, assign(socket, pending_body_action: nil), fn {event, params}, socket ->
+        {:noreply, socket} = dispatch_event(event, params, socket)
+        socket
+      end)
+
     {:ok, socket}
   end
 
@@ -564,17 +569,28 @@ defmodule PhoenixKitTemplatesEditor.Web.Editor do
             when (is_map(assigns.body) and assigns.body.dirty? == true) or
                    assigns.form_dirty? == true
 
-  @flush_events @document_events ++ ~w(save confirm_save select locale set_layout)
+  @save_events ~w(save confirm_save)
+  @flush_events @document_events ++ @save_events ++ ~w(select locale set_layout)
 
   @impl true
   def handle_event(event, params, %{assigns: %{body: %{doc: doc}, focused_body: doc}} = socket)
       when event in @flush_events do
     ref = System.unique_integer([:positive]) |> Integer.to_string()
     send_update(Leaf, id: doc, action: :flush, ref: ref)
-    {:noreply, assign(socket, pending_body_action: {doc, ref, event, params})}
+    actions = waiting_save(socket.assigns.pending_body_action, event) ++ [{event, params}]
+    {:noreply, assign(socket, pending_body_action: {doc, ref, actions})}
   end
 
   def handle_event(event, params, socket), do: dispatch_event(event, params, socket)
+
+  # An event that comes while another waits for the flush takes its place,
+  # but a waiting Save: that one still runs first, or what the writer saved
+  # would be dropped and the switch after it would offer to discard it.
+  defp waiting_save({_doc, _ref, [{save, _params} = action | _]}, event)
+       when save in @save_events and event not in @save_events,
+       do: [action]
+
+  defp waiting_save(_pending, _event), do: []
 
   defp dispatch_event(
          "select",

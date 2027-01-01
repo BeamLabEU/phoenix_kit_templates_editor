@@ -18,7 +18,8 @@ defmodule PhoenixKitTemplatesEditor.TestSend do
       `sample_variables` and its layout (`layout.txt`, else
       `layout_group`).
     * Every attempt is logged, a refused one too: who, which email, which
-      language, and how it went.
+      language, and how it went. A mailer's error is shown and logged with
+      addresses and credentials masked; the callback's own, as it is given.
   """
 
   use Gettext, backend: PhoenixKitTemplatesEditor.Gettext
@@ -111,7 +112,7 @@ defmodule PhoenixKitTemplatesEditor.TestSend do
           variables(config, entry, locale),
           mail_opts(config, name, locale, user, entry)
         )
-        |> result()
+        |> mailer_result()
     end
   rescue
     exception -> {:error, Exception.message(exception)}
@@ -128,6 +129,12 @@ defmodule PhoenixKitTemplatesEditor.TestSend do
   defp result({:error, reason}) when is_binary(reason), do: {:error, reason}
   defp result({:error, reason}), do: {:error, inspect(reason)}
   defp result(other), do: {:error, inspect(other)}
+
+  # What a mail adapter answers can quote the address and the credentials it
+  # was given; core's description of it, the one its own log line has, masks
+  # them.
+  defp mailer_result({:error, reason}), do: {:error, Mailer.describe_delivery_error(reason)}
+  defp mailer_result(other), do: result(other)
 
   # An email core or a module sends: its samples, in the language.
   defp variables(_config, %{variables: variables}, locale) do
