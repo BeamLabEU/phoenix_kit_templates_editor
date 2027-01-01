@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.3.3 - 2027-01-01
+
+### Changed
+
+- **Requires `phoenix_kit` 3.15.0 or later** (`>= 3.15.0 and < 4.0.0`; was
+  3.12.0) **and `leaf` 0.18.3 or later** (`>= 0.18.3 and < 1.0.0`, core 3.15's
+  own requirement; was `~> 0.15`). A host on an older core stays on 0.3.2.
+  Core 3.15 asks hosts to reload its vendored JavaScript with the update.
+- **Leaf's own buttons are in the page's language** where Leaf has a
+  catalogue for it (Estonian, Russian and Ukrainian among them), else in
+  English. Leaf ships its translations since 0.16; the editor hands it the
+  language its own fields are in.
+
+### Added
+
+- **Ukrainian (`uk`) translation** of the whole module.
+
+### Fixed
+
+- **A Save is no longer dropped by a quick click after it.** With the cursor
+  in a letter's body, a Save first waits for the last keystrokes from the
+  browser. Another template or language clicked in that moment took the
+  Save's place: nothing was written, and the page offered to discard the text
+  just saved. The Save now runs first, then the switch.
+- **"Send to me" no longer shows or logs a mailer's error as it came.** A
+  mail adapter's answer can quote the recipient's address and the credentials
+  it was given; both are masked now, on the page and in the log. The reason
+  a host's own `test_send` callback gives is shown as before.
+
 ## 0.3.2 - 2026-12-12
 
 ### Changed
