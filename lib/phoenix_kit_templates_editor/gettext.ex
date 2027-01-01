@@ -1,7 +1,7 @@
 defmodule PhoenixKitTemplatesEditor.Gettext do
   @moduledoc """
   Gettext backend for the module's own translations (`priv/gettext`: en, et,
-  ru).
+  ru, uk).
 
   The section components `use PhoenixKitWeb, :live_component`, which binds the
   `gettext/1` macros to core's `PhoenixKitWeb.Gettext`; they additionally
